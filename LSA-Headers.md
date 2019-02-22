@@ -1,6 +1,6 @@
 
 ## General LSA Header
-link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2 \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -22,7 +22,7 @@ Each LSA is uniquely identifiable by the Link State ID, LS type and Advertising 
 The time in seconds since the LSA was originated.
 
 ### LS Type
-link: https://sites.google.com/site/amitsciscozone/home/important-tips/ipv6/ospf \
+Link: https://sites.google.com/site/amitsciscozone/home/important-tips/ipv6/ospf \
 Indicates function performed by LSA. Uses the following structure:
 ```
   0                             1
@@ -56,9 +56,6 @@ Here:\
 |  8  | `0x0008` | Link LSA              |
 |  9  | `0x2009` | Intra-Area Prefix LSA |
 
-The field for indicating the type of LSA.
-**TODO**
-
 ### Link State ID
 The ID of the originating router.
 
@@ -68,8 +65,15 @@ The Router ID (see General Header, Router ID) of the originating router.
 ### LS Sequence Number
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
-### LS checksum
-Fletcher checksum of the complete contents of the LSA, including the header, excluding the age field.
+### LS Checksum
+<a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field.\
+Recursive definition of the checksum:
+```
+u_int8_t c0 = 0;
+u_int8_t c1 = 0;
+u_int8_t 
+C0 = (C0_prev + 
+```
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
