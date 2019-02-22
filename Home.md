@@ -55,7 +55,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1 \
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|   Version #   |     Type      |         Packet length         |
+|    Version    |     Type      |         Packet length         |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                         Router ID                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -100,7 +100,7 @@ Must be 0.
 Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
-## Hello Packet
+## Hello Packet (type 1)
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
 ```
  0                   1                   2                   3
@@ -149,13 +149,13 @@ In our case, use 0.0.0.0.
 List of all neighbors on this link. (should be only one neighbor in our case).
 
 
-## Database Description Packet
+## Database Description Packet (type 2)
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|       0       |               Options                          |
+|       0       |                  Options                      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |        Interface MTU          |        Database Options       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -164,8 +164,8 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
 |                                                               |
 +-                                                             -+
 |                                                               |
-+-                     An LSA Header                           -+
-|                                                               |
++-                                                             -+
+|                            LSA                                |
 +-                                                             -+
 |                                                               |
 +-                                                             -+
@@ -191,11 +191,11 @@ With:
 Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
-### LSA header
-**TODO**
+### LSA
+LSA, see _General LSA Header_ and _LSA_ sections.
 
 
-## Link State Request Packet
+## Link State Request Packet (type 3)
 link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
 ```
  0                   1                   2                   3
@@ -209,21 +209,57 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                 ...                           |
 ```
-
+Each LSA requested is specified by its `LS Type`, `Link State ID` and `Advertising Router`
 ### LS Type
+link: https://sites.google.com/site/amitsciscozone/home/important-tips/ipv6/ospf \
+Indicates function performed by LSA. Uses the following structure:
+```
+  0                             1
+  0  1  2  3  4  5  6  7  8  9  0  1  2  3  4  5
++--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+| U|S2|S1|           LSA Function Code          |
++--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
+```
+Here:\
+**Flag U**: How to handle unknown LSA. If 1, then treat the LSA as if it had link-local flooding scope. If 0, then store and flood LSA.\
+**Flag S1 and S2**: Flooding scope of LSA.\
+
+| **S2** | **S1** | **Description**     |
+|:------ |:------ |:------------------- |
+|    0   |    0   | Link-local flooding |
+|    0   |    1   | Area scope flooding |
+|    1   |    0   | AS scope flooding   |
+|    1   |    1   | Reserved            |
+
+**LSA Function Code**\
+
+| **LSA Function<br>Code** | **LS Type** | **Description** |
+|:---:|:--------:|:--------------------- |
+|  1  | `0x2001` | Router LSA            |
+|  2  | `0x2002` | Network LSA           |
+|  3  | `0x2003` | Inter-Area Prefix LSA |
+|  4  | `0x2004` | Inter-Area Router LSA |
+|  5  | `0x4005` | AS-External LSA       |
+|  6  | `0x2006` | Group Membership LSA  |
+|  7  | `0x2007` | Type-7 (NSSA) LSA     |
+|  8  | `0x0008` | Link LSA              |
+|  9  | `0x2009` | Intra-Area Prefix LSA |
+
 
 ### Link State ID
+Used for unique identifiability.
 
 ### Advertising Router
+The originating router.
 
 
-## Link State Update Packet
+## Link State Update Packet (type 5)
 link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                           # LSAs                              |
+|                           #LSAs                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
 +-                           LSAs                              -+
@@ -231,7 +267,7 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                             ...                               |
 ```
-### \# LSAs
+### \#LSAs
 The number of LSAs included in the update.
 
 ### LSAs
@@ -246,8 +282,8 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6 \
 |                                                               |
 +-                                                             -+
 |                                                               |
-+-                        An LSA Header                        -+
-|                                                               |
++-                                                             -+
+|                              LSA                              |
 +-                                                             -+
 |                                                               |
 +-                                                             -+
@@ -257,7 +293,7 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6 \
 ```
 
 
-## General LSA header
+## General LSA Header
 link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2 \
 ```
  0                   1                   2                   3
@@ -280,54 +316,61 @@ Each LSA is uniquely identifiable by the Link State ID, LS type and Advertising 
 The time in seconds since the LSA was originated.
 
 ### LS Type
-Field for indicating the type of LSA.
+The field for indicating the type of LSA.
 **TODO**
 
 ### Link State ID
-ID of the originating router.
+The ID of the originating router.
 
 ### Advertising router
 The Router ID (see General Header, Router ID) of the originating router.
 
-### LS sequence number
-**TODO**
+### LS Sequence Number
+The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
 ### LS checksum
 Fletcher checksum of the complete contents of the LSA, including the header, excluding the age field.
+
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
-# Procedures and other
-## Flooding
+# LSA
+## LSA Flooding
 link: https://tools.ietf.org/html/rfc2328#section-13 \
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
-1. If invalid checksum, then discard LSA.
+1. If the checksum is invalid, then discard LSA.
 2. If `LS Type` is unknown, then discard LSA.
 3. If `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
 4. If `LS Age` = `MaxAge`, no instance in link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
-5. If no instance in the database, or the received LSA is more recent, then:
+5. If no instance in the database or the received LSA is more recent, then:
     1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
     2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors' Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
-    5. Possibly acknowledge LSA by sending Link State Acknowledge packed back. See _Send acknowledgement_ section below.
-    6. 
+    5. Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
+    6. If LSA was originated by the receiving router, then activate fight back if needed.
+6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
+7. Else, if the received LSA is the same instance as in the database (see _LSA Priority and Equality_ section below), then:
+    1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
+    2.  Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
+8. Else, (database instance is more recent) if the database instance has `LS age` = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
+9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a Link State Update Packet directly to the sending neighbor. 
 
 ## LS sequence number
 link: https://tools.ietf.org/html/rfc2328#section-12 (section 12.1.6)\
 - The sequence number `-N = 0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1 = 0x80000001 = InitialSequenceNumber`.
-- When attempting to increment `0x7fffffff = MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain.
+- When attempting to increment `0x7fffffff = MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain. Do not database instance on the neighbor's Link State Retransmission List, and do not acknowledge the received LSA.
 
 
-## LSA priority
+## LSA Priority and Equality
 link: https://tools.ietf.org/html/rfc2328#section-13 (section 13.1)\
 An LSA is regarded newer if (in order):
 1. `LS sequence number` is newer.
 2. `LS Checksum` is higher
 3. `this.LA Age` = `MaxAge` and `other.LS Age` != `MaxAge`
-4. `other.LS age` - `this.LS age` > `MaxAgeDiff`
+4. `other.LS age` - `this.LS age` > `MaxAgeDiff`\
 If none of these hold, then the two LSAs are regarded equal.
 
 
@@ -389,3 +432,6 @@ If the LSAs are different, (according to the rules above), then the routing tabl
   </tr>
 </table>
 
+
+## Receiving self-originated LSAs
+If the LSA is newer than the last instance, then advance the LSAs `LS Sequence Number` one past the received sequence number, and originate a new instance of the LSA.
