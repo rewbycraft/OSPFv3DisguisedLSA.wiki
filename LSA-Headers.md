@@ -88,7 +88,8 @@ The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
 ## Router LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3 \
+`LS Type` = `0x2001`
 ```
  0                    1                   2                   3
  0 1 2 3  4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -115,8 +116,6 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                           ...                                 |
 ```
-Here, `LS Type` = `0x2001`.\
-
 ### Pre-options
 The first 8 bits before the options:
 ```
@@ -125,15 +124,15 @@ The first 8 bits before the options:
 |  0  |Nt|x|V|E|B|
 +-+-+-+--+-+-+-+-+
 ```
-#### Nt bit: if 1, then this router is an NSSA border router.
-#### x bit: deprecated. Should be set to 0 **and ignored when received**.
-#### B bit: if 1, then the router is an area border router.
-#### E bit: if 1, then the router is an AS boundary router.
-#### V bit: if 1, then the router is an endpoint of one or more fully adjacent virtual links.
+**Nt bit**: if 1, then this router is an NSSA border router.\
+**x bit**: deprecated. Should be set to 0 **and ignored when received**.\
+**B bit**: if 1, then the router is an area border router.\
+**E bit**: if 1, then the router is an AS boundary router.\
+**V bit**: if 1, then the router is an endpoint of one or more fully adjacent virtual links.
 
 ### Options
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
-**TODO**
+See <a href="../OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
 | **Type** | **Description** |
@@ -152,5 +151,61 @@ See <a href="../OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for m
 ### Neighbor Interface ID
 The <a href="../OSPF-Headers#interface-id">interface ID</a> of the neighbor which is connected to the link described by the LSA.
 
-## Neighbor Router ID
-The <a href="../OSPF-Headers#router-id-32-bits">router ID</a> of the neighbor which is connected to the link described by the LSA.
+### Neighbor Router ID
+The <a href="../OSPF-Headers#router-id">router ID</a> of the neighbor which is connected to the link described by the LSA.
+
+
+## Network LSA
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.4 \
+`LS Type` = `0x2002`
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       0       |                  Options                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        Attached Router                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                              ...                              |
+```
+### Attached Router
+The <a href="../OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
+
+### Options
+See <a href="../OSPF-Headers#options">OSPF - Options</a> for more info.
+
+
+## Inter-Area-Prefix-LSA
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.5 \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
+`LS Type` = `0x2003`
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|      0        |                  Metric                       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| PrefixLength  | PrefixOptions |              0                |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++-                                                             -+
+|                                                               |
++-                       Address Prefix                        -+
+|                                                               |
++-                                                             -+
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+### Metric
+Link: https://tools.ietf.org/html/rfc5340#appendix-C.2 \
+The cost of the route.
+
+### PrefixLength
+**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+
+### PrefixOptions
+**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+
+### Address Prefix
+**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+
