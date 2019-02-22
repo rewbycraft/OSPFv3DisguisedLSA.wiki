@@ -125,7 +125,7 @@ In our case, use:
 `0001 0001 0011` = `0x000113`
 
 ### Hello Interval
-The number of seconds between this router's Hello pacekts.
+The number of seconds between this router's Hello packets.
 In our case, use 10.
 
 ### Router Dead Interval
