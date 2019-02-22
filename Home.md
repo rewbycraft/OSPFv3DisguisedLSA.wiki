@@ -300,21 +300,92 @@ The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
 # Procedures and other
+## Flooding
+link: https://tools.ietf.org/html/rfc2328#section-13 \
+Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
+1. If invalid checksum, then discard LSA.
+2. If `LS Type` is unknown, then discard LSA.
+3. If `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
+4. If `LS Age` = `MaxAge`, no instance in link state database, and none of router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
+5. If no instance in database, or the received LSA is more recent, then:
+    1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
+    2. Otherwise flood LSA.
+    3. Remove current database copy from all neighbors' Link state retransmission lists.
+    4. Install new LSA in the link state database. Might schedule routing update.
+    5. Possibly acknowledge LSA by sending Link State Acknowledge packed back. See _Send acknowledgement_ section below.
+    6. 
+
 ## LS sequence number
-link: https://tools.ietf.org/html/rfc2328#section-12 (section 12.1.6) \
+link: https://tools.ietf.org/html/rfc2328#section-12 (section 12.1.6)\
 - The sequence number `-N = 0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1 = 0x80000001 = InitialSequenceNumber`.
 - When attempting to increment `0x7fffffff = MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain.
 
+
 ## LSA priority
+link: https://tools.ietf.org/html/rfc2328#section-13 (section 13.1)\
+An LSA is regarded newer if (in order):
 1. `LS sequence number` is newer.
 2. `LS Checksum` is higher
-3. **TODO**
+3. `this.LA Age` = `MaxAge` and `other.LS Age` != `MaxAge`
+4. `other.LS age` - `this.LS age > `MaxAgeDiff`
+If none of these hold, then the two LSAs are regarded equal.
 
-## Flooding
-link: https://tools.ietf.org/html/rfc2328#section-13 \
-1. Invalid checksum, then discard LSA.
-2. LSAs `LS Type` is unknown, then discard LSA.
-3. `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
-4. `LS Age` = `MaxAge` and no instance in link state database, and none of router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
-5. No instance in database, or the received LSA is more recent, then:
-  a. hey
+
+## Install LSA
+link: https://tools.ietf.org/html/rfc2328#section-13 (section 13.12\
+Only install when at least one of the following holds:
+- The LSAs Option fields have changed.
+- One of the LSA instances has `LS Age` set to `MaxAge`, and the other does not.
+- The length field of the LSA header has changed.
+- The body of the LSA (anything outside the LSA header) has changed. This includes `LS Sequence Number` and `LS Checksum`.
+If the LSAs are different, (according to the rules above), then the routing table will be updated.
+
+## Check Acknowledgement
+<table>
+  <tr>
+    <td></td>
+    <td colspan="2"><b>Action taken</b></td>
+  </tr>
+  <tr>
+    <td><b>Circumstances</b></td>
+    <td><b>Backup</b></td>
+    <td><b>All other states</b></td>
+  </tr>
+  <tr>
+    <td>Flooded back to receiving
+      <br>interface</td>
+    <td>No ack sent</td>
+    <td>No ack sent</td>
+  </tr>
+  <tr>
+    <td>LSA was newer than database,
+      <br>but not flooded back to
+      <br>the receiving interface</td>
+    <td>Send delayed ack if received from
+      <br>`Designated Router`
+      <br>Otherwise do nothing.</td>
+    <td>Send delayed ack</td>
+  </tr>
+  <tr>
+    <td>LSA is a duplicate, and was
+      <br>treated as an implied ack</td>
+    <td>Send delayed ack</td>
+    <td>No ack sent</td>
+  </tr>
+  <tr>
+    <td>LSA is a duplicate, and was
+      <br>not treaded as implied ack</td>
+    <td>Send direct ack</td>
+    <td>Send direct ack</td>
+  </tr>
+  <tr>
+    <td>LSAs `LS age` is equal to `MaxAge`,
+      <br>there is no current instance of
+      <br>the LSA in the database, and none
+      <br>of the router's neighbors are in
+      <br> thestates `Exchange` or `Loading`</td>
+    <td>Send direct ack</td>
+    <td>Send direct ack</td>
+  </tr>
+</table>
+
