@@ -69,11 +69,11 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1 \
 Version ID. Must be 3.
 
 ### Type (8 bits)
-1: Hello packet
-2: Database Description
-3: Link State Request
-4: Link State Update
-5: Link State Acknowledgement
+1. Hello packet
+2. Database Description
+3. Link State Request
+4. Link State Update
+5. Link State Acknowledgement
 
 ### Packet Length (16 bits)
 The length of the OSPF protocol packet in bytes, including the header.
