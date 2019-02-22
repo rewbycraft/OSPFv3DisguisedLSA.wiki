@@ -9,13 +9,19 @@
 |         Payload Length        |  Next Header  |   Hop Limit   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-|                         Source Address                        |
++-                                                             -+
 |                                                               |
++-                        Source Address                       -+
+|                                                               |
++-                                                             -+
 |                                                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-|                      Destination Address                      |
++-                                                             -+
 |                                                               |
++-                     Destination Address                     -+
+|                                                               |
++-                                                             -+
 |                                                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
@@ -44,6 +50,7 @@ The IP-address of the destination of the packet.
 
 
 ## General OSPF header
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -94,6 +101,7 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
 ## Hello Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -101,7 +109,6 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 |                        Interface ID                           |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |  Rtr Priority |                     Options                   |
-|       0       |                                0 1 0 1 0 0 1 1|
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |        10                     |       RouterDeadInterval      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -140,3 +147,49 @@ In our case, use 0.0.0.0.
 
 ### Neighbor ID
 List of all neighbors on this link. (should be only one neighbor in our case).
+
+
+## Database Description Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       0       |               Options                          |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|        Interface MTU          |        Database Options       |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    DD sequence number                         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++-                                                             -+
+|                                                               |
++-                     An LSA Header                           -+
+|                                                               |
++-                                                             -+
+|                                                               |
++-                                                             -+
+|                                                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                            ...                                |
+```
+
+### Options (24 bits)
+Same as Hello packet.
+
+### Interface MTU (16 bits)
+The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation. **TODO**
+
+### Database Options (16 bits)
+Use: `0000 0000 0000 0 I M MS`
+With:
+**I-bit**: Init bit. 1 if it is the first packet.
+**M-bit**: More bit. 1 if there are more packet.
+**MS-bit**: Master/slave bit. 1 if the router is the master during the exchange.
+
+### DD sequence number (32 bits)
+Used to sequence the collection of Database Description packets.
+Initial value should be unique, then increments until complete.
+
+## LSA header
+**TODO**
