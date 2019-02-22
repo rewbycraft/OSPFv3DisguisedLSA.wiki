@@ -67,7 +67,7 @@ The sequence number of the LSA. By default, this value is incremented after ever
 
 ### LS Checksum
 Link: https://tools.ietf.org/html/rfc905 (annex B)\
-<a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field.\
+<a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field. Note that all calculations are in **one's complement notation**. Also, the initial value of the checksum field is 0.
 ```
 uint8_t[] msg = ...;
 int L = msg.length;
@@ -81,8 +81,64 @@ uint8_t X = -C1 + (L - n  ) * C0
 uint8_t Y =  C1 - (L - n+1) * C0
 return (u_int16) (X << 8) | Y;
 ```
+See the note in <a href="https://tools.ietf.org/html/rfc905">annex B.4.3</a> over checking the checksum.
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
+## Router LSA Header
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3
+```
+ 0                    1                   2                   3
+ 0 1 2 3  4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  Pre-options  |            Options                            |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|     Type      |       0       |           Metric              |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                      Interface ID                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                  Neighbor Interface ID                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Neighbor Router ID                         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                            ...                                |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|     Type      |       0       |          Metric               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                      Interface ID                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                  Neighbor Interface ID                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Neighbor Router ID                         |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                           ...                                 |
+```
+Here, `LS Type` = `0x2001`.\
+
+### Pre-options
+The first 8 bits before the options:
+```
+ 0 1 2 3  4 5 6 7
++-+-+-+--+-+-+-+-+
+|  0  |Nt|x|V|E|B|
++-+-+-+--+-+-+-+-+
+```
+#### Nt bit: if 1, then this router is an NSSA border router.
+#### x bit: deprecated. Should be set to 0 **and ignored when received**.
+#### B bit: if 1, then the router is an area border router.
+#### E bit: if 1, then the router is an AS boundary router.
+#### V bit: if 1, then the router is an endpoint of one or more fully adjacent virtual links.
+
+### Options
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
+**TODO**
+
+### Type
+| **Type** | **Description** |
+|:---:|:------------------------------------------ |
+|  1  | Point-topoint connection to another router |
+|  2  | Connection to a transit network            |
+|  3  | Reserved                                   |
+|  4  | Virtual link                               |
