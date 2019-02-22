@@ -171,7 +171,7 @@ Indicates function performed by LSA. Uses the following structure:
 ```
 Here:\
 **Flag U**: How to handle unknown LSA. If 1, then treat the LSA as if it had link-local flooding scope. If 0, then store and flood LSA.\
-**Flag S1 and S2**: Flooding scope of LSA.\
+**Flag S1 and S2**: Flooding scope of LSA.
 
 | **S2** | **S1** | **Description**     |
 |:------:|:------:|:------------------- |
@@ -180,7 +180,7 @@ Here:\
 |    1   |    0   | AS scope flooding   |
 |    1   |    1   | Reserved            |
 
-**LSA Function Code**\
+**LSA Function Code**
 
 | **LSA Function<br>Code** | **LS Type** | **Description** |
 |:---:|:--------:|:--------------------- |
@@ -220,7 +220,7 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
 The number of LSAs included in the update.
 
 ### LSAs
-All LSAs. See LSA header for more info.
+All LSAs. See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers">LSA Headers</a> for more info.
 
 ## Link State Acknowledgement Header
 link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
