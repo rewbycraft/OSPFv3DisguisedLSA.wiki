@@ -14,27 +14,27 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
-### Version (8 bits)
+### Version
 Version ID. Must be 3.
 
-### Type (8 bits)
+### Type
 1. Hello packet
 2. Database Description
 3. Link State Request
 4. Link State Update
 5. Link State Acknowledgement
 
-### Packet Length (16 bits)
+### Packet Length
 The length of the OSPF protocol packet in bytes, including the header.
 
-### Router ID (32 bits)
+### Router ID
 The ID of the source router.
 
-### Area ID (32 bits)
+### Area ID
 The ID of the area of the source and target router.
 In our case, use 0 (backbone).
 
-### Checksum (16 bits)
+### Checksum
 Default IPv6 checksum (add everything mod 16, one's complement). Consists of:
 - "pseudo-header" of IPv6 header fields. **TODO: see section 8.1 in doc**. Use:
     - `Upper-Layer Packet Length` (`payload length`???) = `Packet length`
@@ -42,15 +42,16 @@ Default IPv6 checksum (add everything mod 16, one's complement). Consists of:
 - This OSPF packet header. Use:
     - `Checksum` = 0
 
-### Instance ID (8 bits)
+### Instance ID
 Must be 0.
 
-### Reserved (8 bits)
+### Reserved
 Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
-## Hello Packet (type 1)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2
+## Hello Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
+`type` = 1
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -98,8 +99,9 @@ In our case, use 0.0.0.0.
 List of all neighbors on this link. (should be only one neighbor in our case).
 
 
-## Database Description Packet (type 2)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3
+## Database Description Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
+`type` = 2
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -123,20 +125,20 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3
 |                            ...                                |
 ```
 
-### Options (24 bits)
+### Options
 Same as Hello packet.
 
-### Interface MTU (16 bits)
+### Interface MTU
 The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation. **TODO**
 
-### Database Options (16 bits)
+### Database Options
 Use: `0000 0000 0000 0 I M MS`
 With:
 **I-bit**: Init bit. 1 if it is the first packet.
 **M-bit**: More bit. 1 if there are more packet.
 **MS-bit**: Master/slave bit. 1 if the router is the master during the exchange.
 
-### DD sequence number (32 bits)
+### DD sequence number
 Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
@@ -144,8 +146,9 @@ Initial value should be unique, then increments until complete.
 See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
-## Link State Request Packet (type 3)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
+## Link State Request Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
+`type` = 3
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -169,8 +172,9 @@ Used for unique identifiability.
 The originating router.
 
 
-## Link State Update Packet (type 5)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
+## Link State Update Packet
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
+`type` = 5
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
