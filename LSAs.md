@@ -1,4 +1,3 @@
-# LSAs
 ## LSA Flooding
 link: https://tools.ietf.org/html/rfc2328#section-13 \
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
