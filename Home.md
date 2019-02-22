@@ -225,7 +225,7 @@ Here:\
 **Flag S1 and S2**: Flooding scope of LSA.\
 
 | **S2** | **S1** | **Description**     |
-|:------ |:------ |:------------------- |
+|:------:|:------:|:------------------- |
 |    0   |    0   | Link-local flooding |
 |    0   |    1   | Area scope flooding |
 |    1   |    0   | AS scope flooding   |
