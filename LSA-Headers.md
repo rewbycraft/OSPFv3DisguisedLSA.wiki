@@ -22,7 +22,7 @@ Each LSA is uniquely identifiable by the Link State ID, LS type and Advertising 
 The time in seconds since the LSA was originated.
 
 ### LS Type
-Link: https://sites.google.com/site/amitsciscozone/home/important-tips/ipv6/ospf \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2.1 \
 Indicates function performed by LSA. Uses the following structure:
 ```
   0                             1
@@ -142,3 +142,15 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
 |  2  | Connection to a transit network            |
 |  3  | Reserved                                   |
 |  4  | Virtual link                               |
+
+### Metric
+Cost of using this router interface for outbound traffic.
+
+### Interface ID
+See <a href="../OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
+
+### Neighbor Interface ID
+The <a href="../OSPF-Headers#interface-id">interface ID</a> of the neighbor which is connected to the link described by the LSA.
+
+## Neighbor Router ID
+The <a href="../OSPF-Headers#router-id-32-bits">router ID</a> of the neighbor which is connected to the link described by the LSA.
