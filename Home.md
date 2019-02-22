@@ -306,10 +306,10 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
 1. If invalid checksum, then discard LSA.
 2. If `LS Type` is unknown, then discard LSA.
 3. If `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
-4. If `LS Age` = `MaxAge`, no instance in link state database, and none of router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
-5. If no instance in database, or the received LSA is more recent, then:
+4. If `LS Age` = `MaxAge`, no instance in link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
+5. If no instance in the database, or the received LSA is more recent, then:
     1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
-    2. Otherwise flood LSA.
+    2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors' Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
     5. Possibly acknowledge LSA by sending Link State Acknowledge packed back. See _Send acknowledgement_ section below.
@@ -327,7 +327,7 @@ An LSA is regarded newer if (in order):
 1. `LS sequence number` is newer.
 2. `LS Checksum` is higher
 3. `this.LA Age` = `MaxAge` and `other.LS Age` != `MaxAge`
-4. `other.LS age` - `this.LS age > `MaxAgeDiff`
+4. `other.LS age` - `this.LS age` > `MaxAgeDiff`
 If none of these hold, then the two LSAs are regarded equal.
 
 
