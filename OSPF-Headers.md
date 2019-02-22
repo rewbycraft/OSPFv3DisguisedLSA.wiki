@@ -199,7 +199,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 +-                                                             -+
 |                                                               |
 +-                                                             -+
-|                              LSA                              |
+|                              LSAs                             |
 +-                                                             -+
 |                                                               |
 +-                                                             -+
@@ -207,5 +207,5 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
 ```
-### LSA
+### LSAs
 See <a href="LSA-Headers">LSA Headers</a> for more info.
