@@ -50,7 +50,7 @@ The IP-address of the destination of the packet.
 
 
 ## General OSPF header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -101,7 +101,7 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
 ## Hello Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -142,7 +142,7 @@ In our case, use 40.
 ### Designated Router ID
 In our case, use 0.0.0.0.
 
-### Backup Designated Router ID*
+### Backup Designated Router ID
 In our case, use 0.0.0.0.
 
 ### Neighbor ID
@@ -150,7 +150,7 @@ List of all neighbors on this link. (should be only one neighbor in our case).
 
 
 ## Database Description Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -196,7 +196,7 @@ Initial value should be unique, then increments until complete.
 
 
 ## Link State Request Packet
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -218,7 +218,7 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 
 
 ## Link State Update Packet
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -238,7 +238,7 @@ The number of LSAs included in the update.
 All LSAs. See LSA header for more info.
 
 ## Link State Acknowledgement Header
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6 \
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -258,7 +258,8 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 
 
 ## General LSA header
-link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2
+link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2 \
+```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -292,8 +293,28 @@ The Router ID (see General Header, Router ID) of the originating router.
 **TODO**
 
 ### LS checksum
-Fletcher checksum
+Fletcher checksum of the complete contents of the LSA, including the header, excluding the age field.
 
 ### Length
-The length in bytes of the LSA. INcludes the 20-byte LSA header.
+The length in bytes of the LSA. Includes the 20-byte LSA header.
 
+
+# Procedures and other
+## LS sequence number
+link: https://tools.ietf.org/html/rfc2328#section-12 (section 12.1.6) \
+- The sequence number `-N = 0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1 = 0x80000001 = InitialSequenceNumber`.
+- When attempting to increment `0x7fffffff = MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain.
+
+## LSA priority
+1. `LS sequence number` is newer.
+2. `LS Checksum` is higher
+3. **TODO**
+
+## Flooding
+link: https://tools.ietf.org/html/rfc2328#section-13 \
+1. Invalid checksum, then discard LSA.
+2. LSAs `LS Type` is unknown, then discard LSA.
+3. `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
+4. `LS Age` = `MaxAge` and no instance in link state database, and none of router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
+5. No instance in database, or the received LSA is more recent, then:
+  a. hey
