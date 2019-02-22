@@ -66,14 +66,23 @@ The Router ID (see General Header, Router ID) of the originating router.
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
 ### LS Checksum
+Link: https://tools.ietf.org/html/rfc905 (annex B)\
 <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field.\
-Recursive definition of the checksum:
 ```
-u_int8_t c0 = 0;
-u_int8_t c1 = 0;
-u_int8_t 
-C0 = (C0_prev + 
+uint8_t[] msg = ...;
+int L = msg.length;
+int n = position of the first octet of the checksum parameter.
+uint8_t C1 = 0, C2 = 0;
+for (int i = 0; i < L; i++) {
+    C0 = (C0 + msg[i]) mod 255;
+    C1 = (C1 + C0) mod 255;
+}
+uint8_t X = -C1 + (L - n  ) * C0
+uint8_t Y =  C1 - (L - n+1) * C0
+return (u_int16) (X << 8) | Y;
 ```
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
+
+
