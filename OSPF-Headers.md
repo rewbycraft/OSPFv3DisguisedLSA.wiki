@@ -141,7 +141,7 @@ Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
 ### LSA
-See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers">LSA-Headers</a> for more info.
+See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
 ## Link State Request Packet (type 3)
@@ -160,7 +160,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 ```
 Each LSA requested is specified by its `LS Type`, `Link State ID` and `Advertising Router`
 ### LS Type
-See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers#ls-type">LSA Headers - LS Type</a>
+See <a href="LSA-Headers#ls-type">LSA Headers - LS Type</a>
 
 ### Link State ID
 Used for unique identifiability.
@@ -187,7 +187,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
 The number of LSAs included in the update.
 
 ### LSAs
-All LSAs. See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers">LSA Headers</a> for more info.
+All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 ## Link State Acknowledgement Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
@@ -207,3 +207,5 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
 ```
+### LSA
+See <a href="LSA-Headers">LSA Headers</a> for more info.
