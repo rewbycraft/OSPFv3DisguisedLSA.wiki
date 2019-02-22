@@ -160,7 +160,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 ```
 Each LSA requested is specified by its `LS Type`, `Link State ID` and `Advertising Router`
 ### LS Type
-See <a href="LSA-Headers#ls-type">LSA Headers - LS Type</a>
+See <a href="LSA-Headers#ls-type">LSA Headers - LS Type</a> for more info.
 
 ### Link State ID
 Used for unique identifiability.
