@@ -141,11 +141,11 @@ Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
 ### LSA
-LSA, see _General LSA Header_ and _LSA_ sections.
+See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers">LSA-Headers</a> for more info.
 
 
 ## Link State Request Packet (type 3)
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -160,40 +160,7 @@ link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 ```
 Each LSA requested is specified by its `LS Type`, `Link State ID` and `Advertising Router`
 ### LS Type
-link: https://sites.google.com/site/amitsciscozone/home/important-tips/ipv6/ospf \
-Indicates function performed by LSA. Uses the following structure:
-```
-  0                             1
-  0  1  2  3  4  5  6  7  8  9  0  1  2  3  4  5
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-| U|S2|S1|           LSA Function Code          |
-+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
-```
-Here:\
-**Flag U**: How to handle unknown LSA. If 1, then treat the LSA as if it had link-local flooding scope. If 0, then store and flood LSA.\
-**Flag S1 and S2**: Flooding scope of LSA.
-
-| **S2** | **S1** | **Description**     |
-|:------:|:------:|:------------------- |
-|    0   |    0   | Link-local flooding |
-|    0   |    1   | Area scope flooding |
-|    1   |    0   | AS scope flooding   |
-|    1   |    1   | Reserved            |
-
-**LSA Function Code**
-
-| **LSA Function<br>Code** | **LS Type** | **Description** |
-|:---:|:--------:|:--------------------- |
-|  1  | `0x2001` | Router LSA            |
-|  2  | `0x2002` | Network LSA           |
-|  3  | `0x2003` | Inter-Area Prefix LSA |
-|  4  | `0x2004` | Inter-Area Router LSA |
-|  5  | `0x4005` | AS-External LSA       |
-|  6  | `0x2006` | Group Membership LSA  |
-|  7  | `0x2007` | Type-7 (NSSA) LSA     |
-|  8  | `0x0008` | Link LSA              |
-|  9  | `0x2009` | Intra-Area Prefix LSA |
-
+See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers#ls-type">LSA Headers - LS Type</a>
 
 ### Link State ID
 Used for unique identifiability.
@@ -203,7 +170,7 @@ The originating router.
 
 
 ## Link State Update Packet (type 5)
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -223,7 +190,7 @@ The number of LSAs included in the update.
 All LSAs. See <a href="https://github.com/rewbycraft/2IC80/wiki/LSA-Headers">LSA Headers</a> for more info.
 
 ## Link State Acknowledgement Header
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
