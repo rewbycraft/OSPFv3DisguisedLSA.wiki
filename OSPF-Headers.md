@@ -1,5 +1,5 @@
 ## General OSPF header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1 \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -50,7 +50,7 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
 ## Hello Packet (type 1)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -99,7 +99,7 @@ List of all neighbors on this link. (should be only one neighbor in our case).
 
 
 ## Database Description Packet (type 2)
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -145,7 +145,7 @@ LSA, see _General LSA Header_ and _LSA_ sections.
 
 
 ## Link State Request Packet (type 3)
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -203,7 +203,7 @@ The originating router.
 
 
 ## Link State Update Packet (type 5)
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -223,7 +223,7 @@ The number of LSAs included in the update.
 All LSAs. See LSA header for more info.
 
 ## Link State Acknowledgement Header
-link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6 \
+link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
