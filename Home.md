@@ -24,9 +24,10 @@
 Version field. Must be 6.
 
 ### Trafic Class (6 + 2 bits)
+Use `1100 0000`
 Consists of two fields:
 #### Differentiated Services (DS) (6 bits)
-**TODO**
+Use `1100 00`
 #### Explicit Congestion Notification (ECN) (2 bits)
 Congestion handling bits. For our case, must be 0.
 
@@ -34,12 +35,15 @@ Congestion handling bits. For our case, must be 0.
 ### Payload Length (16 bits)
 ### Next Header (8 bits)
 ### Hop Limit (8 bits)
+
 ### Source Address (128 bits)
 The IP-address of the source of the packet.
+
 ### Destination Address (128 bits)
 The IP-address of the destination of the packet.
 
-## General header
+
+## General OSPF header
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -55,7 +59,7 @@ The IP-address of the destination of the packet.
 ```
 
 ### Version (8 bits)
-Must be 3.
+Version ID. Must be 3.
 
 ### Type (8 bits)
 1: Hello packet
@@ -72,20 +76,67 @@ The ID of the source router.
 
 ### Area ID (32 bits)
 The ID of the area of the source and target router.
+In our case, use 0 (backbone).
 
 ### Checksum (16 bits)
 Default IPv6 checksum (add everything mod 16, one's complement). Consists of:
 - "pseudo-header" of IPv6 header fields. **TODO: see section 8.1 in doc**. Use:
-    - `Upper-Layer Packet Length` = `Packet length`
+    - `Upper-Layer Packet Length` (`payload length`???) = `Packet length`
     - `Next header` = 89
 - This OSPF packet header. Use:
     - `Checksum` = 0
 
 ### Instance ID (8 bits)
-Must be equal for all routers in our network.
-**TODO** find out whether it is session dependent.
+Must be 0.
 
 ### Reserved (8 bits)
 Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
+## Hello Packet
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        Interface ID                           |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  Rtr Priority |                     Options                   |
+|       0       |                                0 1 0 1 0 0 1 1|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|        10                     |       RouterDeadInterval      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                   Designated Router ID                        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                Backup Designated Router ID                    |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                         Neighbor ID                           |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                            ...                                |
+```
+### Interface ID
+Must be equal for all routers in our network.
+Is session dependent.
+
+### Rtn Priority
+Return priority. In our case, use 1.
+
+### Options
+In our case, use:
+`0001 0001 0011` = `0x000113`
+
+### Hello Interval
+The number of seconds between this router's Hello pacekts.
+In our case, use 10.
+
+### Router Dead Interval
+The number of seconds before declaring a silent router down.
+In our case, use 40.
+
+### Designated Router ID
+In our case, use 0.0.0.0.
+
+### Backup Designated Router ID*
+In our case, use 0.0.0.0.
+
+### Neighbor ID
+List of all neighbors on this link. (should be only one neighbor in our case).
