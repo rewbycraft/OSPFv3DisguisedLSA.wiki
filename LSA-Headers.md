@@ -201,7 +201,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-C.2 \
 The cost of the route.
 
 ### PrefixLength
-Length in bits of the prefix.
+Length of unpadded subnet prefix.
 
 ### PrefixOptions
 We should use `###? 1#00`
@@ -218,5 +218,6 @@ We should use `###? 1#00`
 **DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
 
 ### Address Prefix
+Subnet prefix. Padded with zeroes.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
 
