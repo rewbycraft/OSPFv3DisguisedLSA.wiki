@@ -65,7 +65,7 @@ The Router ID (see General Header, Router ID) of the originating router.
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
 ### LS Checksum
-Link: <a href="https://tools.ietf.org/html/rfc5340#annex-B">OSFP-905 annex B</a>\
+Link: <a href="https://tools.ietf.org/html/rfc905#annex-B">OSFP-905 annex B</a>\
 <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field. Note that all calculations are in **one's complement notation**. Also, the initial value of the checksum field is 0.
 ```
 uint8_t[] msg = ...;
@@ -80,7 +80,7 @@ uint8_t X = -C1 + (L - n  ) * C0
 uint8_t Y =  C1 - (L - n+1) * C0
 return (u_int16) (X << 8) | Y;
 ```
-See the note in <a href="https://tools.ietf.org/html/rfc905">OSFP-905 annex B.4.3</a> over checking the checksum.
+See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-905 annex B.4.3</a> over checking the checksum.
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
@@ -118,10 +118,10 @@ We should use `###? 1#00`
 **TODO**
 By default 0. Can have one of the following purposes:
 #### Special - Reference LS Type
-Only if <a href="#ls-type>LS Type</a> = `0x4005`.\
-If non-zero, an LSA with this <a href="#ls-type>LS Type</a> is to be associated with this LSA.
-#### Secial - Metric
-Only if <a href="#ls-type>LS Type</a> = `0x2009`.
+Only if <a href="#ls-type">LS Type</a> = `0x4005`.\
+If non-zero, an LSA with this <a href="#ls-type">LS Type</a> is to be associated with this LSA.
+#### Special - Metric
+Only if <a href="#ls-type">LS Type</a> = `0x2009`.
 
 
 ### Address Prefix
@@ -131,7 +131,7 @@ An encoding of the prefix itself as an even multiple of 32-bit words, padding wi
 
 ### Router-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
-<a href="#ls-type>LS Type</a> = `0x2001`
+<a href="#ls-type">LS Type</a> = `0x2001`
 ```
  0                    1                   2                   3
  0 1 2 3  4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -199,7 +199,7 @@ The <a href="OSPF-Headers#router-id">router ID</a> of the neighbor which is conn
 
 ## Network-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 appendix A.4.4</a>\
-<a href="#ls-type>LS Type</a> = `0x2002`
+<a href="#ls-type">LS Type</a> = `0x2002`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -220,7 +220,7 @@ The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attach
 ## Inter-Area-Prefix-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.5">OSFP-5340 appendix A.4.5</a>\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 appendix A.4.1</a>\
-<a href="#ls-type>LS Type</a> = `0x2003`
+<a href="#ls-type">LS Type</a> = `0x2003`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -244,7 +244,7 @@ The <a href="#special">Special</a> field should be 0.
 
 ## Inter-Area-Router-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.6">OSFP-5340 appendix A.4.6</a>\
-<a href="#ls-type>LS Type</a> = `0x2004`
+<a href="#ls-type">LS Type</a> = `0x2004`
 These LSAs describe routes to AS boundary routers in other areas.
 ```
  0                   1                   2                   3
@@ -269,7 +269,7 @@ The <a href="OSFP-Headers#router-id">Router ID</a> of the target router of the l
 
 ## AS-External-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.7">OSFP-5340 appendix A.4.7</a>\
-<a href="#ls-type>LS Type</a> = `0x4005`\
+<a href="#ls-type">LS Type</a> = `0x4005`\
 Originated by AS boundary routers and describe destinations external to the AS. Describes a route to a single IPv6 address prefix.\
 Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 ```
@@ -324,18 +324,18 @@ A 32-bit field that **MAY** be used to communicate additional information betwee
 
 ### Reference Link State ID (optional)
 Included if and only if <a href="#special---referenced-ls-type">Referenced LS Type</a> is non-zero.\
-Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type>LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the AS-external-LSAs link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
+Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the AS-external-LSAs link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
 
 
 ## NSSA-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.28>OSFP-5340 appendix A.4.8</a>\
-<a href="#ls-type>LS Type</a> = `0x2007`
+<a href="#ls-type">LS Type</a> = `0x2007`
 
 **TODO**
 
 ## Link-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 appendix A.4.9</a>\
-<a href="#ls-type>LS Type</a> = `0x0008`
+<a href="#ls-type">LS Type</a> = `0x0008`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -384,7 +384,7 @@ The <a href="#special">Special</a> field should be 0.
 
 ## Intra-Area-Prefix-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 appendix A.4.10</a>\
-<a href="#ls-type>LS Type</a> = `0x2009`
+<a href="#ls-type">LS Type</a> = `0x2009`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
