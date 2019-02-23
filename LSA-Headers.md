@@ -85,7 +85,7 @@ See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-90
 The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
-## Prefix-LSA Header
+## Prefix LSA Header
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -121,13 +121,12 @@ If non-zero, an LSA with this <a href="#ls-type">LS Type</a> is to be associated
 #### Special - Metric
 Only if <a href="#ls-type">LS Type</a> = `0x2009`.
 
-
 ### Address Prefix
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
 
 
-### Router-LSA Header
+### Router LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type">LS Type</a> = `0x2001`
 ```
@@ -195,7 +194,7 @@ The <a href="OSPF-Headers#interface-id">interface ID</a> of the neighbor which i
 The <a href="OSPF-Headers#router-id">router ID</a> of the neighbor which is connected to the link described by the LSA.
 
 
-## Network-LSA Header
+## Network LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 appendix A.4.4</a>\
 <a href="#ls-type">LS Type</a> = `0x2002`
 ```
@@ -209,13 +208,13 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 app
 |                              ...                              |
 ```
 ### Options
-See <a href="OSPF-Headers#options">OSPF - Options</a> for more info.
+See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Attached Router
 The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
 
 
-## Inter-Area-Prefix-LSA Header
+## Inter-Area-Prefix LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.5">OSFP-5340 appendix A.4.5</a>\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 appendix A.4.1</a>\
 <a href="#ls-type">LS Type</a> = `0x2003`
@@ -226,7 +225,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 app
 |      0        |                  Metric                       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -235,12 +234,12 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 app
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-C.2">OSFP-5340 appendix C.2</a>\
 The cost of the route.
 
-### Prefix-LSA
-See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.\
+### Prefix LSA
+See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be 0.
 
 
-## Inter-Area-Router-LSA Header
+## Inter-Area-Router LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.6">OSFP-5340 appendix A.4.6</a>\
 <a href="#ls-type">LS Type</a> = `0x2004`
 These LSAs describe routes to AS boundary routers in other areas.
@@ -265,7 +264,7 @@ The cost of the route. Expressed in the same units as the interface costs in <a 
 The <a href="OSFP-Headers#router-id">Router ID</a> of the target router of the link.
 
 
-## AS-External-LSA Header
+## AS-External LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.7">OSFP-5340 appendix A.4.7</a>\
 <a href="#ls-type">LS Type</a> = `0x4005`\
 Originated by AS boundary routers and describe destinations external to the AS. Describes a route to a single IPv6 address prefix.\
@@ -277,7 +276,7 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 |  Sub Options  |                Metric                         |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -308,8 +307,8 @@ The default type used in other LSAs is `Type 1`.
 ### Metric
 The cost of this route. Interpretation depends on the _E bit_ in <a href="#sub-options">Sub Options</a>
 
-### Prefix-LSA
-See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.
+### Prefix LSA
+See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> should be <a href="#special---referenced-ls-type">Referenced LS Type</a>.
 
 ### Forwarding address (optional)
@@ -322,11 +321,11 @@ A 32-bit field that **MAY** be used to communicate additional information betwee
 
 ### Reference Link State ID (optional)
 Included if and only if <a href="#special---referenced-ls-type">Referenced LS Type</a> is non-zero.\
-Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the AS-external-LSAs link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
+Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the <a href="#as-external-lsa">AS-external LSA</a> link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
 
 
-## NSSA-LSA Header
-Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.28>OSFP-5340 appendix A.4.8</a>\
+## NSSA LSA Header
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.28">OSFP-5340 appendix A.4.8</a>\
 <a href="#ls-type">LS Type</a> = `0x2007`
 
 **TODO**
