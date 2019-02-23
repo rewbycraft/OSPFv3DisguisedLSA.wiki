@@ -32,7 +32,7 @@ Indicates function performed by LSA. Uses the following structure:
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 ```
 Here:\
-**Flag U**: How to handle unknown LSA. If 1, then treat the LSA as if it had link-local flooding scope. If 0, then store and flood LSA.\
+**Flag U**: How to handle unknown LSA. If set, then treat the LSA as if it had link-local flooding scope. If not set, then store and flood LSA.\
 **Flag S1 and S2**: Flooding scope of LSA.
 
 | **S2** | **S1** | **Description**     |
@@ -48,8 +48,8 @@ Here:\
 |:---:|:--------:|:--------------------- |
 |  1  | `0x2001` | Router LSA            |
 |  2  | `0x2002` | Network LSA           |
-|  3  | `0x2003` | Inter-Area Prefix LSA |
-|  4  | `0x2004` | Inter-Area Router LSA |
+|  3  | `0x2003` | Inter-Area-Prefix LSA |
+|  4  | `0x2004` | Inter-Area-Router LSA |
 |  5  | `0x4005` | AS-External LSA       |
 |  6  | `0x2006` | Group Membership LSA  |
 |  7  | `0x2007` | Type-7 (NSSA) LSA     |
@@ -124,11 +124,11 @@ The first 8 bits before the options:
 |  0  |Nt|x|V|E|B|
 +-+-+-+--+-+-+-+-+
 ```
-**Nt bit**: if 1, then this router is an NSSA border router.\
+**Nt bit**: if set, then this router is an NSSA border router.\
 **x bit**: deprecated. Should be set to 0 **and ignored when received**.\
-**B bit**: if 1, then the router is an area border router.\
-**E bit**: if 1, then the router is an AS boundary router.\
-**V bit**: if 1, then the router is an endpoint of one or more fully adjacent virtual links.
+**B bit**: if set, then the router is an area border router.\
+**E bit**: if set, then the router is an AS boundary router.\
+**V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.
 
 ### Options
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
@@ -201,11 +201,22 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-C.2 \
 The cost of the route.
 
 ### PrefixLength
-**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+Length in bits of the prefix.
 
 ### PrefixOptions
-**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+We should use `###? 1#00`
+```
+ 0  1  2  3  4  5  6  7
++--+--+--+--+--+-+--+--+
+|  |  |  |DN| P|x|LA|NU|
++--+--+--+--+--+-+--+--+
+```
+**NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.\
+**LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
+**x bit**: Depreciated. Should be set to 0, must never be ignored.\
+**P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
+**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
 
 ### Address Prefix
-**TODO** https://tools.ietf.org/html/rfc5340#appendix-A.4.1
+An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
 
