@@ -187,13 +187,8 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 | PrefixLength  | PrefixOptions |              0                |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                               |
-+-                                                             -+
-|                                                               |
-+-                       Address Prefix                        -+
-|                                                               |
-+-                                                             -+
-|                                                               |
+|                        Address Prefix                         |
+|                              ...                              |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Metric
@@ -220,4 +215,26 @@ We should use `###? 1#00`
 ### Address Prefix
 Subnet prefix. Padded with zeroes.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
+
+
+## Inter-Area-Router-LSA
+`LS Type` = `0x2004`
+These LSAs describe routes to AS boundary routers in other areas.
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       0       |                   Options                     |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|       0       |                   Metric                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                    Destination Router ID                      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+
+### Options
+See <a href="../OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
+
+### Metric 
+The cost of the route. Expressed in the same units as the interface costs in <a href="#router-LSA-header">Router LSA</a>.
 
