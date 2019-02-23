@@ -46,15 +46,15 @@ Here:\
 
 | **LSA Function<br>Code** | **LS Type** | **Description** |
 |:---:|:--------:|:--------------------- |
-|  1  | `0x2001` | Router LSA            |
-|  2  | `0x2002` | Network LSA           |
-|  3  | `0x2003` | Inter-Area-Prefix LSA |
-|  4  | `0x2004` | Inter-Area-Router LSA |
-|  5  | `0x4005` | AS-External LSA       |
-|  6  | `0x2006` | Group Membership LSA  |
-|  7  | `0x2007` | Type-7 (NSSA) LSA     |
-|  8  | `0x0008` | Link LSA              |
-|  9  | `0x2009` | Intra-Area Prefix LSA |
+|  1  | `0x2001` | <a href="#router-lsa-header">Router LSA</a>            |
+|  2  | `0x2002` | <a href="#network-lsa-header">Network LSA</a>           |
+|  3  | `0x2003` | <a href="#intr-area-prefix-lsa-header">Inter-Area-Prefix LSA |
+|  4  | `0x2004` | <a href="#inter-area-router-lsa-header">Inter-Area-Router LSA |
+|  5  | `0x4005` | <a href="#as-external-lsa-header">AS-External LSA       |
+|  6  | `0x2006` | <a href="#group-membership-lsa-header">Group Membership LSA  |
+|  7  | `0x2007` | <a href="#type-7-nssa-lsa-header">Type-7 (NSSA) LSA     |
+|  8  | `0x0008` | <a href="#link-lsa-header">Link LSA              |
+|  9  | `0x2009` | <a href="#intra-area-prefix-lsa">Intra-Area Prefix LSA |
 
 ### Link State ID
 The ID of the originating router.
@@ -87,7 +87,50 @@ See the note in <a href="https://tools.ietf.org/html/rfc905">annex B.4.3</a> ove
 The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
-## Router-LSA Header
+## LSA-Prefix Header
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|  PrefixLength | PrefixOptions |       Referenced LS Type      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                        Address Prefix                         |
+|                             ...                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+### PrefixLength
+Length of unpadded subnet prefix.
+
+### PrefixOptions
+We should use `###? 1#00`
+```
+ 0  1  2  3  4  5  6  7
++--+--+--+--+--+-+--+--+
+|  |  |  |DN| P|x|LA|NU|
++--+--+--+--+--+-+--+--+
+```
+**NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.\
+**LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
+**x bit**: Depreciated. Should be set to 0, must never be ignored.\
+**P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
+**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
+
+### Special Field
+**TODO**
+By default 0. Can have one of the following purposes:
+#### Special - Reference LS Type
+Only if `LS Type = `0x4005`.\
+If non-zero, an LSA with this `LS Type` is to be associated with this LSA.
+#### Secial - Metric
+Only if `LS Type` = `0x2009`.\
+
+
+### Address Prefix
+Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
+An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
+
+
+### Router-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3 \
 `LS Type` = `0x2001`
 ```
@@ -168,11 +211,11 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.4 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
 ```
-### Attached Router
-The <a href="../OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
-
 ### Options
 See <a href="../OSPF-Headers#options">OSPF - Options</a> for more info.
+
+### Attached Router
+The <a href="../OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
 
 
 ## Inter-Area-Prefix-LSA Header
@@ -185,36 +228,19 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |      0        |                  Metric                       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-| PrefixLength  | PrefixOptions |              0                |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                        Address Prefix                         |
-|                              ...                              |
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Metric
 Link: https://tools.ietf.org/html/rfc5340#appendix-C.2 \
 The cost of the route.
 
-### PrefixLength
-Length of unpadded subnet prefix.
-
-### PrefixOptions
-We should use `###? 1#00`
-```
- 0  1  2  3  4  5  6  7
-+--+--+--+--+--+-+--+--+
-|  |  |  |DN| P|x|LA|NU|
-+--+--+--+--+--+-+--+--+
-```
-**NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.\
-**LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
-**x bit**: Depreciated. Should be set to 0, must never be ignored.\
-**P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
-**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
-
-### Address Prefix
-Subnet prefix. Padded with zeroes.\
-An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
+### Prefix-LSA
+See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.\
+The <a href="#special">Special</a> field should be 0.
 
 
 ## Inter-Area-Router-LSA Header
@@ -232,7 +258,6 @@ These LSAs describe routes to AS boundary routers in other areas.
 |                    Destination Router ID                      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-
 ### Options
 See <a href="../OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
 
@@ -254,10 +279,10 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |  Sub Options  |                Metric                         |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-| PrefixLength  | PrefixOptions |     Referenced LS Type        |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                        Address Prefix                         |
-|                             ...                               |
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
 +-                                                             -+
@@ -272,7 +297,6 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 |              Referenced Link State ID (Optional)              |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-
 ### Sub Options
 ```
 +-+-+-+-+-+-+-+-+
@@ -287,14 +311,9 @@ The default type used in other LSAs is `Type 1`.
 ### Metric
 The cost of this route. Interpretation depends on the _E bit_ in <a href="#sub-options">Sub Options</a>
 
-### PrefixLength
-See <a href="#prefixlength">PrefixLength</a> for more info.
-
-### PrefixOptions
-See <a href="#prefixoptions">PrefixOptions</a> for more info.
-
-### Reference LS Type
-If non-zero, an LSA with this LS Type is to be associated with this LSA.
+### Prefix-LSA
+See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.
+The <a href="#special">Special</a> should be <a href="#special---referenced-ls-type">Referenced LS Type</a>.
 
 ### Forwarding address (optional)
 Included if and only if _bit F_ has been set.\
@@ -332,29 +351,68 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.9 \
 +-                                                             -+
 |                                                               |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                         # prefixes                            |
+|                          #prefixes                            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|  PrefixLength | PrefixOptions |             0                 |
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                        Address Prefix                         |
-|                             ...                               |
+|                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                             ...                               |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|  PrefixLength | PrefixOptions |             0                 |
-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                        Address Prefix                         |
-|                             ...                               |
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-
 ### Rtr Priority
 See <a href="../OSPF-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
 
 ### Options
 See <a href="../OSPF-Headers#options">OSFP Headers - Options</a> for more info.
 
+### Link-local Interface Address
+The originating router's link-local interface address on the link.
+
+### \#prefixes
+The number of IPv6 address prefixes.
+
+### Prefix-LSA
+See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.\
+The <a href="#special">Special</a> field should be 0.
 
 
+## Intra-Area-Prefix-LSA Header
+Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.10
+`LS Type` = `0x2009`
+```
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|         # Prefixes            |     Referenced LS Type        |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                  Referenced Link State ID                     |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|               Referenced Advertising Router                   |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                               ...                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|                                                               |
++-                          Prefix-LSA                         -+
+|                                                               |
+|                               ...                             |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+...
+
+
+### Prefix-LSA
+The <a href="#special">Special</a> field should contain <a href="special---metric">Metric</a>
 
 
