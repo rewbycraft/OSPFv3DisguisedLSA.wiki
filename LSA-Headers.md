@@ -326,7 +326,7 @@ Additional information concerning the advertised external route can be found in 
 
 
 ## NSSA LSA Header
-Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.28">OSFP-5340 appendix A.4.8</a>\
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.8">OSFP-5340 appendix A.4.8</a>\
 <a href="#ls-type">LS Type</a> = `0x2007`
 
 **TODO**
@@ -351,14 +351,14 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 app
 |                          #prefixes                            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -375,41 +375,53 @@ The originating router's link-local interface address on the link.
 ### \#prefixes
 The number of IPv6 address prefixes.
 
-### Prefix-LSA
-See <a href="#prefix-lsa-header">Prefix-LSA Header</a> for more info.\
+### Prefix LSA
+See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be 0.
 
 
-## Intra-Area-Prefix-LSA Header
+## Intra-Area-Prefix LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 appendix A.4.10</a>\
 <a href="#ls-type">LS Type</a> = `0x2009`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|         # Prefixes            |     Referenced LS Type        |
+|          #Prefixes            |      Referenced LS Type       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                  Referenced Link State ID                     |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |               Referenced Advertising Router                   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
-+-                          Prefix-LSA                         -+
++-                          Prefix LSA                         -+
 |                                                               |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-...
+### \#Prefixes
+The number of `Prefix LSA` entries.
+
+### Referenced LS Type
+Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.
+
+### Referenced Link State ID
 
 
-### Prefix-LSA
-The <a href="#special">Special</a> field should contain <a href="special---metric">Metric</a>
+### Referenced Advertising Router
+
+
+
+
+### Prefix LSA
+See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
+The <a href="#special">Special</a> field should be <a href="#special---metric">Metric</a>.
 
 
