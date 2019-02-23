@@ -121,7 +121,7 @@ By default 0. Can have one of the following purposes:
 Only if <a href="#ls-type>LS Type</a> = `0x4005`.\
 If non-zero, an LSA with this <a href="#ls-type>LS Type</a> is to be associated with this LSA.
 #### Secial - Metric
-Only if <a href="#ls-type>LS Type</a> = `0x2009`.\
+Only if <a href="#ls-type>LS Type</a> = `0x2009`.
 
 
 ### Address Prefix
@@ -174,7 +174,7 @@ The first 8 bits before the options:
 
 ### Options
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
-See <a href="../OSPF-Headers#options">OSPF Headers - Options</a> for more info.
+See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
 | **Type** | **Description** |
