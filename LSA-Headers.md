@@ -31,7 +31,6 @@ Indicates function performed by LSA. Uses the following structure:
 | U|S2|S1|           LSA Function Code          |
 +--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+--+
 ```
-Here:\
 **Flag U**: How to handle unknown LSA. If set, then treat the LSA as if it had link-local flooding scope. If not set, then store and flood LSA.\
 **Flag S1 and S2**: Flooding scope of LSA.
 
@@ -92,7 +91,7 @@ The length in bytes of the LSA. Includes the 20-byte LSA header.
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|  PrefixLength | PrefixOptions |       Referenced LS Type      |
+|  PrefixLength | PrefixOptions |            Special            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                        Address Prefix                         |
 |                             ...                               |
@@ -115,14 +114,14 @@ We should use `###? 1#00`
 **P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
 **DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
 
-### Special Field
+### Special
 **TODO**
 By default 0. Can have one of the following purposes:
 #### Special - Reference LS Type
-Only if `LS Type = `0x4005`.\
-If non-zero, an LSA with this `LS Type` is to be associated with this LSA.
+Only if <a href="#ls-type>LS Type</a> = `0x4005`.\
+If non-zero, an LSA with this <a href="#ls-type>LS Type</a> is to be associated with this LSA.
 #### Secial - Metric
-Only if `LS Type` = `0x2009`.\
+Only if <a href="#ls-type>LS Type</a> = `0x2009`.\
 
 
 ### Address Prefix
@@ -132,7 +131,7 @@ An encoding of the prefix itself as an even multiple of 32-bit words, padding wi
 
 ### Router-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3 \
-`LS Type` = `0x2001`
+<a href="#ls-type>LS Type</a> = `0x2001`
 ```
  0                    1                   2                   3
  0 1 2 3  4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -200,7 +199,7 @@ The <a href="../OSPF-Headers#router-id">router ID</a> of the neighbor which is c
 
 ## Network-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.4 \
-`LS Type` = `0x2002`
+<a href="#ls-type>LS Type</a> = `0x2002`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -221,7 +220,7 @@ The <a href="../OSPF-Headers#router-id">router ID</a> of each of the routers att
 ## Inter-Area-Prefix-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.5 \
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
-`LS Type` = `0x2003`
+<a href="#ls-type>LS Type</a> = `0x2003`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -245,7 +244,7 @@ The <a href="#special">Special</a> field should be 0.
 
 ## Inter-Area-Router-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.6 \
-`LS Type` = `0x2004`
+<a href="#ls-type>LS Type</a> = `0x2004`
 These LSAs describe routes to AS boundary routers in other areas.
 ```
  0                   1                   2                   3
@@ -270,7 +269,7 @@ The <a href="../OSFP-Headers#router-id">Router ID</a> of the target router of th
 
 ## AS-External-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.7 \
-`LS Type` = `0x4005`\
+<a href="#ls-type>LS Type</a> = `0x4005`\
 Originated by AS boundary routers and describe destinations external to the AS. Describes a route to a single IPv6 address prefix.\
 Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 ```
@@ -324,19 +323,19 @@ Included if and only if the _T bit_ has been set.\
 A 32-bit field that **MAY** be used to communicate additional information between AS boundary routers.
 
 ### Reference Link State ID (optional)
-Included if and only if `Reference LS Type` is non-zero.\
-Additional information concerning the advertised external route can be found in the LSA having `LS Type` equal to `Referenced LS Type`, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the AS-external-LSAs link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
+Included if and only if <a href="#special---referenced-ls-type">Referenced LS Type</a> is non-zero.\
+Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type>LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the AS-external-LSAs link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
 
 
 ## NSSA-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.8 \
-`LS Type` = `0x2007`
+<a href="#ls-type>LS Type</a> = `0x2007`
 
 **TODO**
 
 ## Link-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.9 \
-`LS Type` = `0x0008`
+<a href="#ls-type>LS Type</a> = `0x0008`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -385,7 +384,7 @@ The <a href="#special">Special</a> field should be 0.
 
 ## Intra-Area-Prefix-LSA Header
 Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.10
-`LS Type` = `0x2009`
+<a href="#ls-type>LS Type</a> = `0x2009`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
