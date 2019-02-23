@@ -409,19 +409,13 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 ap
 ### \#Prefixes
 The number of `Prefix LSA` entries.
 
-### Referenced LS Type
-Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.
-
-### Referenced Link State ID
-
-
-### Referenced Advertising Router
-
-
-
+### Referenced LS Type, Link State ID and Advertising Router
+Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
+If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
+- Prefixes are associated with a <a href="#network-lsa-header">Network LSA</a>.
+- `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's Designated Router
+- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router's</a> <a href="OSFP-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be <a href="#special---metric">Metric</a>.
-
-
