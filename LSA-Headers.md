@@ -45,16 +45,16 @@ Here:\
 **LSA Function Code**
 
 | **LSA Function<br>Code** | **LS Type** | **Description** |
-|:---:|:--------:|:--------------------- |
-|  1  | `0x2001` | <a href="#router-lsa-header">Router LSA</a>            |
-|  2  | `0x2002` | <a href="#network-lsa-header">Network LSA</a>           |
-|  3  | `0x2003` | <a href="#inter-area-prefix-lsa-header">Inter-Area-Prefix LSA |
-|  4  | `0x2004` | <a href="#inter-area-router-lsa-header">Inter-Area-Router LSA |
-|  5  | `0x4005` | <a href="#as-external-lsa-header">AS-External LSA       |
-|  6  | `0x2006` | <a href="#group-membership-lsa-header">Group Membership LSA  |
-|  7  | `0x2007` | <a href="#nssa-lsa-header">Type-7 (NSSA) LSA     |
-|  8  | `0x0008` | <a href="#link-lsa-header">Link LSA              |
-|  9  | `0x2009` | <a href="#intra-area-prefix-lsa-header">Intra-Area Prefix LSA |
+|:------------------------:|:-----------:|:--------------- |
+|  1  | `0x2001` | <a href="#router-lsa-header">Router LSA</a> |
+|  2  | `0x2002` | <a href="#network-lsa-header">Network LSA</a> |
+|  3  | `0x2003` | <a href="#inter-area-prefix-lsa-header">Inter-Area-Prefix LSA</a> |
+|  4  | `0x2004` | <a href="#inter-area-router-lsa-header">Inter-Area-Router LSA</a> |
+|  5  | `0x4005` | <a href="#as-external-lsa-header">AS-External LSA</a> |
+|  6  | `0x2006` | Group Membership LSA (deprecated) |
+|  7  | `0x2007` | <a href="#nssa-lsa-header">Type-7 (NSSA) LSA</a> |
+|  8  | `0x0008` | <a href="#link-lsa-header">Link LSA</a> |
+|  9  | `0x2009` | <a href="#intra-area-prefix-lsa-header">Intra-Area Prefix LSA</a> |
 
 ### Link State ID
 The ID of the originating router.
