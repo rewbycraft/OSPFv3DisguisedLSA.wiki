@@ -261,7 +261,7 @@ See <a href="OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
 The cost of the route. Expressed in the same units as the interface costs in <a href="#router-LSA-header">Router LSA</a>.
 
 ### Destination Router ID
-The <a href="OSFP-Headers#router-id">Router ID</a> of the target router of the link.
+The <a href="OSPF-Headers#router-id">Router ID</a> of the target router of the link.
 
 
 ## AS-External LSA Header
