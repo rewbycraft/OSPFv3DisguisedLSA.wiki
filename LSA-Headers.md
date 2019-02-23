@@ -115,7 +115,7 @@ We should use `###? 1#00`
 
 ### Special
 By default 0. Can have one of the followng purposes:
-#### Special - Reference LS Type
+#### Special - Referenced LS Type
  <a href="#ls-type">LS Type</a> = `0x4005`.\
 If non-zero, an LSA with this <a href="#ls-type">LS Type</a> is to be associated with this LSA.
 #### Special - Metric
@@ -301,8 +301,8 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 +-+-+-+-+-+-+-+-+
 ```
 **E bit**: Type of external metric. If set, then the metric is of `Type 2`. If not set, then `Type 1`.
-The default type used in other LSAs is `Type 1`.
-***F bit**: Forwarding bit. If set, then a Forwarding address has been included in the LSA.
+The default type used in other LSAs is `Type 1`.\
+**F bit**: Forwarding bit. If set, then a Forwarding address has been included in the LSA.\
 **T bit**: Tag bit. If set, then an External Route Tag has been included in the LSA.
 
 ### Metric
