@@ -58,7 +58,7 @@ Indicates function performed by LSA. Uses the following structure:
 The ID of the originating router.
 
 ### Advertising router
-The Router ID (see General Header, Router ID) of the originating router.
+The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
 
 ### LS Sequence Number
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
@@ -295,6 +295,7 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 ```
 ### Sub Options
 ```
+ 0 1 2 3 4 5 6 7
 +-+-+-+-+-+-+-+-+
 |    0    |E|F|T|
 +-+-+-+-+-+-+-+-+
@@ -321,7 +322,7 @@ A 32-bit field that **MAY** be used to communicate additional information betwee
 
 ### Reference Link State ID (optional)
 Included if and only if <a href="#special---referenced-ls-type">Referenced LS Type</a> is non-zero.\
-Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the <a href="#as-external-lsa">AS-external LSA</a> link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
+Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the <a href="#as-external-lsa-header">AS-external LSA</a> link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
 
 
 ## NSSA LSA Header
