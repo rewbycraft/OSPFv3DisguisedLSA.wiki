@@ -52,9 +52,9 @@ Here:\
 |  4  | `0x2004` | <a href="#inter-area-router-lsa-header">Inter-Area-Router LSA |
 |  5  | `0x4005` | <a href="#as-external-lsa-header">AS-External LSA       |
 |  6  | `0x2006` | <a href="#group-membership-lsa-header">Group Membership LSA  |
-|  7  | `0x2007` | <a href="#type-7-nssa-lsa-header">Type-7 (NSSA) LSA     |
+|  7  | `0x2007` | <a href="#nssa-lsa-header">Type-7 (NSSA) LSA     |
 |  8  | `0x0008` | <a href="#link-lsa-header">Link LSA              |
-|  9  | `0x2009` | <a href="#intra-area-prefix-lsa">Intra-Area Prefix LSA |
+|  9  | `0x2009` | <a href="#intra-area-prefix-lsa-header">Intra-Area Prefix LSA |
 
 ### Link State ID
 The ID of the originating router.
