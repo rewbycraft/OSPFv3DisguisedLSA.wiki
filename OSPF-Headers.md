@@ -74,8 +74,8 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
 Must be equal for all routers in our network.
 Is session dependent.
 
-### Rtn Priority
-Return priority. In our case, use 1.
+### Rtr Priority
+Router priority. In our case, use 1.
 
 ### Options
 In our case, use:
