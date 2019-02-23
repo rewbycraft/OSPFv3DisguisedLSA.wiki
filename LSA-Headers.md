@@ -48,7 +48,7 @@ Here:\
 |:---:|:--------:|:--------------------- |
 |  1  | `0x2001` | <a href="#router-lsa-header">Router LSA</a>            |
 |  2  | `0x2002` | <a href="#network-lsa-header">Network LSA</a>           |
-|  3  | `0x2003` | <a href="#intr-area-prefix-lsa-header">Inter-Area-Prefix LSA |
+|  3  | `0x2003` | <a href="#inter-area-prefix-lsa-header">Inter-Area-Prefix LSA |
 |  4  | `0x2004` | <a href="#inter-area-router-lsa-header">Inter-Area-Router LSA |
 |  5  | `0x4005` | <a href="#as-external-lsa-header">AS-External LSA       |
 |  6  | `0x2006` | <a href="#group-membership-lsa-header">Group Membership LSA  |
