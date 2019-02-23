@@ -188,13 +188,13 @@ See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 Cost of using this router interface for outbound traffic.
 
 ### Interface ID
-See <a href="../OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
+See <a href="OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
 
 ### Neighbor Interface ID
-The <a href="../OSPF-Headers#interface-id">interface ID</a> of the neighbor which is connected to the link described by the LSA.
+The <a href="OSPF-Headers#interface-id">interface ID</a> of the neighbor which is connected to the link described by the LSA.
 
 ### Neighbor Router ID
-The <a href="../OSPF-Headers#router-id">router ID</a> of the neighbor which is connected to the link described by the LSA.
+The <a href="OSPF-Headers#router-id">router ID</a> of the neighbor which is connected to the link described by the LSA.
 
 
 ## Network-LSA Header
@@ -211,10 +211,10 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.4 \
 |                              ...                              |
 ```
 ### Options
-See <a href="../OSPF-Headers#options">OSPF - Options</a> for more info.
+See <a href="OSPF-Headers#options">OSPF - Options</a> for more info.
 
 ### Attached Router
-The <a href="../OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
+The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
 
 
 ## Inter-Area-Prefix-LSA Header
@@ -258,13 +258,13 @@ These LSAs describe routes to AS boundary routers in other areas.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Options
-See <a href="../OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
+See <a href="OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
 
 ### Metric 
 The cost of the route. Expressed in the same units as the interface costs in <a href="#router-LSA-header">Router LSA</a>.
 
 ### Destination Router ID
-The <a href="../OSFP-Headers#router-id">Router ID</a> of the target router of the link.
+The <a href="OSFP-Headers#router-id">Router ID</a> of the target router of the link.
 
 
 ## AS-External-LSA Header
@@ -366,10 +366,10 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.9 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Rtr Priority
-See <a href="../OSPF-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
+See <a href="OSPF-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
 
 ### Options
-See <a href="../OSPF-Headers#options">OSFP Headers - Options</a> for more info.
+See <a href="OSPF-Headers#options">OSFP Headers - Options</a> for more info.
 
 ### Link-local Interface Address
 The originating router's link-local interface address on the link.
