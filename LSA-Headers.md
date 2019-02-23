@@ -1,4 +1,3 @@
-
 ## General LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2">OSFP-5340 appendix A.4.2</a>
 ```
@@ -86,7 +85,7 @@ See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-90
 The length in bytes of the LSA. Includes the 20-byte LSA header.
 
 
-## LSA-Prefix Header
+## Prefix-LSA Header
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -115,10 +114,9 @@ We should use `###? 1#00`
 **DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
 
 ### Special
-**TODO**
-By default 0. Can have one of the following purposes:
+By default 0. Can have one of the followng purposes:
 #### Special - Reference LS Type
-Only if <a href="#ls-type">LS Type</a> = `0x4005`.\
+ <a href="#ls-type">LS Type</a> = `0x4005`.\
 If non-zero, an LSA with this <a href="#ls-type">LS Type</a> is to be associated with this LSA.
 #### Special - Metric
 Only if <a href="#ls-type">LS Type</a> = `0x2009`.
