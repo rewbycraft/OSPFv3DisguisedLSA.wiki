@@ -328,6 +328,7 @@ Additional information concerning the advertised external route can be found in 
 ## NSSA LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.8">OSFP-5340 appendix A.4.8</a>\
 <a href="#ls-type">LS Type</a> = `0x2007`
+Originated by AS boundary routers within an NSSA. Describedestinations external to the AS that might be propogated outside the NSSA. Is exactly the same as an <a href="">AS External LSA</a>
 
 **TODO**
 
@@ -413,8 +414,8 @@ The number of `Prefix LSA` entries.
 Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
 If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
 - Prefixes are associated with a <a href="#network-lsa-header">Network LSA</a>.
-- `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's Designated Router
-- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router's</a> <a href="OSFP-Headers#router-id">Router ID</a>.
+- `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's <a href="OSPF-Headers#designated-router-id">Designated Router</a>.
+- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSFP-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
