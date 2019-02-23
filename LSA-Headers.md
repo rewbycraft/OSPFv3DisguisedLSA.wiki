@@ -1,6 +1,6 @@
 
 ## General LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2">OSFP-5340 appendix A.4.2</a>
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -22,7 +22,7 @@ Each LSA is uniquely identifiable by the Link State ID, LS type and Advertising 
 The time in seconds since the LSA was originated.
 
 ### LS Type
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.2.1 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2.1">OSFP-5340 appendix A.4.2.1</a> \
 Indicates function performed by LSA. Uses the following structure:
 ```
   0                             1
@@ -65,7 +65,7 @@ The Router ID (see General Header, Router ID) of the originating router.
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
 ### LS Checksum
-Link: https://tools.ietf.org/html/rfc905 (annex B)\
+Link: <a href="https://tools.ietf.org/html/rfc5340#annex-B">OSFP-905 annex B</a>\
 <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field. Note that all calculations are in **one's complement notation**. Also, the initial value of the checksum field is 0.
 ```
 uint8_t[] msg = ...;
@@ -80,7 +80,7 @@ uint8_t X = -C1 + (L - n  ) * C0
 uint8_t Y =  C1 - (L - n+1) * C0
 return (u_int16) (X << 8) | Y;
 ```
-See the note in <a href="https://tools.ietf.org/html/rfc905">annex B.4.3</a> over checking the checksum.
+See the note in <a href="https://tools.ietf.org/html/rfc905">OSFP-905 annex B.4.3</a> over checking the checksum.
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
@@ -112,7 +112,7 @@ We should use `###? 1#00`
 **LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
 **x bit**: Depreciated. Should be set to 0, must never be ignored.\
 **P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
-**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (https://tools.ietf.org/html/rfc4576#section-4).
+**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
 
 ### Special
 **TODO**
@@ -130,7 +130,7 @@ An encoding of the prefix itself as an even multiple of 32-bit words, padding wi
 
 
 ### Router-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.3 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type>LS Type</a> = `0x2001`
 ```
  0                    1                   2                   3
@@ -173,7 +173,7 @@ The first 8 bits before the options:
 **V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.
 
 ### Options
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.2 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSFP-5340 appendix A.2</a>\
 See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
@@ -198,7 +198,7 @@ The <a href="OSPF-Headers#router-id">router ID</a> of the neighbor which is conn
 
 
 ## Network-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.4 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 appendix A.4.4</a>\
 <a href="#ls-type>LS Type</a> = `0x2002`
 ```
  0                   1                   2                   3
@@ -218,8 +218,8 @@ The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attach
 
 
 ## Inter-Area-Prefix-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.5 \
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.5">OSFP-5340 appendix A.4.5</a>\
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 appendix A.4.1</a>\
 <a href="#ls-type>LS Type</a> = `0x2003`
 ```
  0                   1                   2                   3
@@ -234,7 +234,7 @@ Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.1 \
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Metric
-Link: https://tools.ietf.org/html/rfc5340#appendix-C.2 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-C.2">OSFP-5340 appendix C.2</a>\
 The cost of the route.
 
 ### Prefix-LSA
@@ -243,7 +243,7 @@ The <a href="#special">Special</a> field should be 0.
 
 
 ## Inter-Area-Router-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.6 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.6">OSFP-5340 appendix A.4.6</a>\
 <a href="#ls-type>LS Type</a> = `0x2004`
 These LSAs describe routes to AS boundary routers in other areas.
 ```
@@ -268,7 +268,7 @@ The <a href="OSFP-Headers#router-id">Router ID</a> of the target router of the l
 
 
 ## AS-External-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.7 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.7">OSFP-5340 appendix A.4.7</a>\
 <a href="#ls-type>LS Type</a> = `0x4005`\
 Originated by AS boundary routers and describe destinations external to the AS. Describes a route to a single IPv6 address prefix.\
 Can be used to describe a default route. In that case, set `PrefixLength` to 0.
@@ -328,13 +328,13 @@ Additional information concerning the advertised external route can be found in 
 
 
 ## NSSA-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.8 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.28>OSFP-5340 appendix A.4.8</a>\
 <a href="#ls-type>LS Type</a> = `0x2007`
 
 **TODO**
 
 ## Link-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.9 \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 appendix A.4.9</a>\
 <a href="#ls-type>LS Type</a> = `0x0008`
 ```
  0                   1                   2                   3
@@ -383,7 +383,7 @@ The <a href="#special">Special</a> field should be 0.
 
 
 ## Intra-Area-Prefix-LSA Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.4.10
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 appendix A.4.10</a>\
 <a href="#ls-type>LS Type</a> = `0x2009`
 ```
  0                   1                   2                   3
