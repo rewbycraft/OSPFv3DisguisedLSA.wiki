@@ -154,7 +154,6 @@ Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
 ### LSA
-Size: see <a href="LSA-Headers">LSA Headers</a>\
 See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
@@ -205,12 +204,11 @@ Size: `32 bits`\
 The number of LSAs included in the update.
 
 ### LSAs
-Size: see <a href="LSA-Headers">LSA Headers</a>\
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
 ## Link State Acknowledgement Packet
-Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 appendix A.3.6</a>
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 appendix A.3.6</a>\
 <a href="#Type">Type</a> = 5
 ```
  0                   1                   2                   3
@@ -221,5 +219,4 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
 ```### LSAs
-Size: see <a href="LSA-Headers">LSA Headers</a>\
 See <a href="LSA-Headers">LSA Headers</a> for more info.
