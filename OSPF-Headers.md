@@ -58,7 +58,7 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 ## Hello Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.2">OSPF-5340 appendix A.3.2</a>\
-<a href="#Type">Type</a> = 1
+<a href="#Type">Type</a> = `1`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -116,7 +116,7 @@ List of all neighbors on this link (should be only one neighbor in our case).
 
 ## Database Description Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.3</a>\
-<a href="#Type">Type</a> = 2
+<a href="#Type">Type</a> = `2`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -165,7 +165,7 @@ See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 ## Link State Request Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.4">OSPF-5340 appendix A.3.4</a>\
-<a href="#Type">Type</a> = 3
+<a href="#Type">Type</a> = `3`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -193,7 +193,7 @@ The <a href="#router-id">Router ID</a> of the originating router.
 
 ## Link State Update Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.5">OSPF-5340 appendix A.3.5</a>\
-<a href="#Type">Type</a> = 4
+<a href="#Type">Type</a> = `4`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -215,7 +215,7 @@ All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 ## Link State Acknowledgement Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 appendix A.3.6</a>\
-<a href="#Type">Type</a> = 5
+<a href="#Type">Type</a> = `5`
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
