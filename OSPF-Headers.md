@@ -137,16 +137,22 @@ Size: `24 bits`\
 See <a href="#options">Options</a> for more info.
 
 ### Interface MTU
+Link: <a href="https://tools.ietf.org/html/rfc1191#page-17">OSPF-1191 table 7-1</a>\
 Size: `16 bits`\
-The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation. **TODO**
+The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation.
 
 ### Database Options
 Size: `16 bits`\
-Use: `0b0000 0000 0000 0 I M MS`
-With:
-**I-bit**: Init bit. 1 if it is the first packet.\
-**M-bit**: More bit. 1 if there are more packet.\
-**MS-bit**: Master/slave bit. 1 if the router is the master during the exchange.
+```
+ 0                   1
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+
+|            0            |I|M|MS|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+
+```
+**I-bit**: Init bit. If set, then it is the first packet.\
+**M-bit**: More bit. If set, then there are more packet.\
+**MS-bit**: Master/slave bit. If set, then the router is the master during the exchange.
 
 ### DD sequence number
 Size: `32 bits`\
