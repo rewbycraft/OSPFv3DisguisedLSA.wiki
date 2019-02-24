@@ -37,12 +37,8 @@ The ID of the area of the source and target router.
 In our case, use 0 (backbone).
 
 ### Checksum
-Default IPv6 checksum (add everything mod 16, one's complement). Consists of:
-- "pseudo-header" of IPv6 header fields. **TODO: see section 8.1 in doc**. Use:
-    - `Upper-Layer Packet Length` (`payload length`???) = `Packet length`
-    - `Next header` = 89
-- This OSPF packet header. Use:
-    - `Checksum` = 0
+Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPF-2460 section 8.1</a>
+Checksum field used for error checking. See <a href="OSPF-Protocols#checksum-calculation">OSPF Protocols - Checksum Calculation</a> for more info.
 
 ### Instance ID
 Must be 0.
