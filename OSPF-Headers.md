@@ -18,11 +18,13 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 app
 Version ID. Must be 3.
 
 ### Type
-1. Hello packet
-2. Database Description
-3. Link State Request
-4. Link State Update
-5. Link State Acknowledgement
+| **Type** | **Description** |
+|:--------:|:--------------- |
+| 1 | Hello packet               |
+| 2 | Database Description       |
+| 3 | Link State Request         |
+| 4 | Link State Update          |
+| 5 | Link State Acknowledgement |
 
 ### Packet Length
 The length of the OSPF protocol packet in bytes, including the header.
