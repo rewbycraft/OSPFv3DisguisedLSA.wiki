@@ -1,24 +1,41 @@
 ## Checksum Computation
 Link: <a href="https://tools.ietf.org/html/rfc905#annex-B">OSFP-905 annex B</a>\
-The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the full LSA (header + content), excluding the <a href="LSA-Headers#ls-age">LS Age</a> field. Note that all calculations are done in **one's complement notation**. Also, the initial value of the checksum field is `0`.\
-Algorithm:
+The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the full LSA (header + content), excluding the <a href="LSA-Headers#ls-age">LS Age</a> field. Note that all calculations are done in **one's complement notation**. Also, the initial value of the checksum field is `0`.
+
+### Creation Algorithm
 ```
-uint8_t[] msg = ...;
-int L = msg.length;
-int n = position of the first octet of the checksum parameter.
-uint8_t C1 = 0, C2 = 0;
-for (int i = 0; i < L; i++) {
-    C0 = (C0 + msg[i]) mod 255;
-    C1 = (C1 + C0) mod 255;
+public uint16_t compute_checksum(uint8_t msg[], int length)
+{
+    msg.checksum = 0;
+    int n = position of the first octet of the checksum parameter.
+    uint8_t C1 = 0, C2 = 0;
+    for (int i = 0; i < length; i++) {
+        C0 = (C0 + msg[i]) mod 255;
+        C1 = (C1 + C0) mod 255;
+    }
+    uint8_t X = -C1 + (length - n  ) * C0
+    uint8_t Y =  C1 - (length - n+1) * C0
+    return (u_int16) (X << 8) | Y;
 }
-uint8_t X = -C1 + (L - n  ) * C0
-uint8_t Y =  C1 - (L - n+1) * C0
-return (u_int16) (X << 8) | Y;
 ```
-See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-905 annex B.4.3</a> over checking the checksum.
+
+### Checking Algorithm
+```
+public bool is_valid(uint8_t msg[], int length)
+{
+    int n = position of the first octet of the checksum parameter.
+    uint8_t C1 = 0, C2 = 0;
+    for (int i = 0; i < length; i++) {
+        C0 = (C0 + msg[i]) mod 255;
+        C1 = (C1 + C0) mod 255;
+    }
+    return C0 == 0 && C1 == 0;
+}
+```
+
 
 ## LSA Flooding
-link: https://tools.ietf.org/html/rfc2328#section-13 \
+link: <a href="https://tools.ietf.org/html/rfc2328#section-13">OSPF-2328 section 13</a>\
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
 1. If the checksum is invalid, then discard LSA.
 2. If `LS Type` is unknown, then discard LSA.
