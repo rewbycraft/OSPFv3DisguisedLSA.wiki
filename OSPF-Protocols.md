@@ -43,6 +43,7 @@ If the packet contains a Routing header, then the `Destination Adress` is used.\
 Also see <a href="IPv6-Header#destination-address"> IPv6 Header - Destination Address</a>
 
 ### Upper-Layer Packet Length
+Size: `32 bits`\
 The length of the upper-layer header and data (e.g. TCP header + TCP data). If a protocol carries its own length, then that length is used.  Otherwise, the <a href="IPv6-Header#payload-length">Payload Length</a> from the IPv6 header is used.
 
 ### Next Header
@@ -50,12 +51,3 @@ Size: `8 bits`\
 Identifies the upper-layer protocol. Must be <a href="IPv6-Header#next-header">89</a>.
 
 [//]: # (Differs from the <a href="IPv6-Header#next-header">Next Header</a> value in the IPv6 header if there are extension headers between the IPv6 header and the upper-layer header.)
-
-
-
-Default IPv6 checksum (add everything mod 16, one's complement). Consists of:
-- "pseudo-header" of IPv6 header fields. **TODO: see section 8.1 in doc**. Use:
-    - `Upper-Layer Packet Length` (`payload length`???) = `Packet length`
-    - `Next header` = 89
-- This OSPF packet header. Use:
-    - `Checksum` = 0
