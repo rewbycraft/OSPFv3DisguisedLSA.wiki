@@ -1,6 +1,11 @@
 ## Checksum Calculation
 Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPG-2460 section 8.1</a>\
-Header used for the checksum:
+The checksum is calculated by adding the following values in mod 16 using one's complement:
+- <a href="ipv6-pseudo-header">IPv6 Pseudo Header</a>- 
+- The full <a href="OSPF-Headers">OSPF Header</a>, including the entire contents.
+Note: the checksum field of the <a href="OSPF-Header#general-ospf-header">OSPF Header is set to `0` before the computation.
+
+## IPV6 Pseudo Header
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -42,7 +47,9 @@ The length of the upper-layer header and data (e.g. TCP header + TCP data). If a
 
 ### Next Header
 Size: `8 bits`\
-Identifies the upper-layer protocol. Differs from the <a href="IPv6-Header#next-header">Next Header</a> value in the IPv6 header if there are extension headers between the IPv6 header and the upper-layer header.\
+Identifies the upper-layer protocol. Must be <a href="IPv6-Header#next-header">89</a>.
+
+[//]: # (Differs from the <a href="IPv6-Header#next-header">Next Header</a> value in the IPv6 header if there are extension headers between the IPv6 header and the upper-layer header.)
 
 
 
