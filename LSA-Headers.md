@@ -64,22 +64,8 @@ The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
 
 ### LS Checksum
-Link: <a href="https://tools.ietf.org/html/rfc905#annex-B">OSFP-905 annex B</a>\
-<a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the complete contents of the LSA, including the header, excluding the age field. Note that all calculations are in **one's complement notation**. Also, the initial value of the checksum field is 0.
-```
-uint8_t[] msg = ...;
-int L = msg.length;
-int n = position of the first octet of the checksum parameter.
-uint8_t C1 = 0, C2 = 0;
-for (int i = 0; i < L; i++) {
-    C0 = (C0 + msg[i]) mod 255;
-    C1 = (C1 + C0) mod 255;
-}
-uint8_t X = -C1 + (L - n  ) * C0
-uint8_t Y =  C1 - (L - n+1) * C0
-return (u_int16) (X << 8) | Y;
-```
-See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-905 annex B.4.3</a> over checking the checksum.
+See <a hreg="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
+Note that this checksum is different compared to the checksum usesed in the <a href="OSPF-Headers#general-ospf-header">General OSPF Header</a>.
 
 ### Length
 The length in bytes of the LSA. Includes the 20-byte LSA header.
