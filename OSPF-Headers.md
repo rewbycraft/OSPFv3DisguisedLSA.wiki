@@ -37,7 +37,7 @@ The ID of the area of the source and target router.
 In our case, use 0 (backbone).
 
 ### Checksum
-Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPF-2460 section 8.1</a>
+Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPF-2460 section 8.1</a>\
 Checksum field used for error checking. See <a href="OSPF-Protocols#checksum-calculation">OSPF Protocols - Checksum Calculation</a> for more info.
 
 ### Instance ID
