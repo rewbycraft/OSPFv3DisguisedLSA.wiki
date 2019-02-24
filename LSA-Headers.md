@@ -18,10 +18,12 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2">OSFP-5340 app
 Each LSA requested is specified by its <a href="#ls-type">LS Type</a>, <a href="#link-state-id">Link State ID</a> and <a href="#advertising-router">Advertising Router</a>.
 
 ### LS Age
+Size: `16 bits`\
 The time in seconds since the LSA was originated.
 
 ### LS Type
-Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2.1">OSFP-5340 appendix A.4.2.1</a> \
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2.1">OSFP-5340 appendix A.4.2.1</a>\
+Size: `16 bits`\
 Indicates function performed by LSA. Uses the following structure:
 ```
   0                             1
@@ -55,21 +57,26 @@ Indicates function performed by LSA. Uses the following structure:
 |  9  | `0x2009` | <a href="#intra-area-prefix-lsa-header">Intra-Area Prefix LSA</a> |
 
 ### Link State ID
+Size: `32 bits`\
 The ID of the link. Similar to <a href="OSPF-Headers#router-id">Router ID</a>.
 
 ### Advertising router
+Size: `32 bits`\
 The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
 
 ### LS Sequence Number
+Size: `32 bits`\
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.\
 See <a href="LSA-Protocols#ls-sequence-number">LSA Protocol - LS Sequence Number</a> for more info.
 
 ### LS Checksum
+Size: `16 bits`\
 See <a hreg="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
 Note that this checksum is different compared to the checksum usesed in the <a href="OSPF-Headers#general-ospf-header">General OSPF Header</a>.
 
 ### Length
-The length in bytes of the LSA. Includes the 20-byte LSA header.
+Size: `16 bits`\
+The length of the LSA in bytes, including the 20-byte LSA header.
 
 
 ## Prefix LSA Header
@@ -84,10 +91,12 @@ The length in bytes of the LSA. Includes the 20-byte LSA header.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### PrefixLength
+Size: `8 bits`\
 Length of unpadded subnet prefix.
 
 ### PrefixOptions
-We should use `0b###? 1#00`
+Size: `8 bits`\
+We should use `0b###? 1#00`. **TODO**
 ```
  0  1  2  3  4  5  6  7
 +--+--+--+--+--+-+--+--+
@@ -101,6 +110,7 @@ We should use `0b###? 1#00`
 **DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
 
 ### Special
+Size: `16 bits`\
 By default 0. Can have one of the followng purposes:
 #### Special - Referenced LS Type
  <a href="#ls-type">LS Type</a> = `0x4005`.\
@@ -112,8 +122,8 @@ Only if <a href="#ls-type">LS Type</a> = `0x2009`.
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary.
 
-
 ### Router LSA Header
+Size: `32`/`64`/`96`/`128 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type">LS Type</a> = `0x2001`
 ```
@@ -143,7 +153,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 app
 |                           ...                                 |
 ```
 ### Pre-options
-The first 8 bits before the options:
+Size: `8 bits`
 ```
  0 1 2 3  4 5 6 7
 +-+-+-+--+-+-+-+-+
@@ -157,10 +167,12 @@ The first 8 bits before the options:
 **V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.
 
 ### Options
+Size: `24 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSFP-5340 appendix A.2</a>\
 See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
+Size: `8 bits`\
 | **Type** | **Description** |
 |:---:|:------------------------------------------ |
 |  1  | Point-topoint connection to another router |
@@ -169,16 +181,20 @@ See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 |  4  | Virtual link                               |
 
 ### Metric
+Size: `16 bits`\
 Cost of using this router interface for outbound traffic.
 
 ### Interface ID
+Size: `32 bits`\
 See <a href="OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
 
 ### Neighbor Interface ID
-The <a href="OSPF-Headers#interface-id">interface ID</a> of the neighbor which is connected to the link described by the LSA.
+Size: `32 bits`\
+The <a href="OSPF-Headers#interface-id">Interface ID</a> of the neighbor which is connected to the link described by the LSA.
 
 ### Neighbor Router ID
-The <a href="OSPF-Headers#router-id">router ID</a> of the neighbor which is connected to the link described by the LSA.
+Size: `32 bits`\
+The <a href="OSPF-Headers#router-id">Router ID</a> of the neighbor which is connected to the link described by the LSA.
 
 
 ## Network LSA Header
@@ -195,9 +211,11 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 app
 |                              ...                              |
 ```
 ### Options
+Size: `24 bits`\
 See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Attached Router
+Size: `32 bits`\
 The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
 
 
@@ -211,17 +229,17 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.1">OSFP-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |      0        |                  Metric                       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                               |
-+-                          Prefix LSA                         -+
-|                                                               |
+|                           Prefix LSA                          |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Metric
+Size: `24 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-C.2">OSFP-5340 appendix C.2</a>\
 The cost of the route.
 
 ### Prefix LSA
+Size: `32`/`64`/`96`/`128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be 0.
 
@@ -242,12 +260,15 @@ These LSAs describe routes to AS boundary routers in other areas.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Options
+Size: `24 bits`\
 See <a href="OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
 
 ### Metric 
+Size: `24 bits`\
 The cost of the route. Expressed in the same units as the interface costs in <a href="#router-LSA-header">Router LSA</a>.
 
 ### Destination Router ID
+Size: `32 bits`\
 The <a href="OSPF-Headers#router-id">Router ID</a> of the target router of the link.
 
 
@@ -255,16 +276,14 @@ The <a href="OSPF-Headers#router-id">Router ID</a> of the target router of the l
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.7">OSFP-5340 appendix A.4.7</a>\
 <a href="#ls-type">LS Type</a> = `0x4005`\
 Originated by AS boundary routers and describe destinations external to the AS. Describes a route to a single IPv6 address prefix.\
-Can be used to describe a default route. In that case, set `PrefixLength` to 0.
+Can be used to describe a default route. In that case, set `PrefixLength` to `0`.
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |  Sub Options  |                Metric                         |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                               |
-+-                          Prefix LSA                         -+
-|                                                               |
+|                           Prefix LSA                          |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                                               |
@@ -281,6 +300,7 @@ Can be used to describe a default route. In that case, set `PrefixLength` to 0.
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Sub Options
+Size: `16 bits`
 ```
  0 1 2 3 4 5 6 7
 +-+-+-+-+-+-+-+-+
@@ -293,21 +313,26 @@ The default type used in other LSAs is `Type 1`.\
 **T bit**: Tag bit. If set, then an External Route Tag has been included in the LSA.
 
 ### Metric
+Size: `24 bits`\
 The cost of this route. Interpretation depends on the _E bit_ in <a href="#sub-options">Sub Options</a>
 
 ### Prefix LSA
+Size: `32`/`64`/`96`/`128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> should be <a href="#special---referenced-ls-type">Referenced LS Type</a>.
 
 ### Forwarding address (optional)
+Size: `128 bits`\
 Included if and only if _bit F_ has been set.\
 Data traffic for the advertised destination will be forwarded to this IPv6 address. It **MUST NOT** be set to the IPv6 Unspecified Address (0:0:0:0:0:0:0:0) or an IPv6 Link-Local Address (prefix FE80/10). Must advertise a global IPv6 address.
 
 ### External Router Tag (optional)
+Size: `32 bits`\
 Included if and only if the _T bit_ has been set.\
 A 32-bit field that **MAY** be used to communicate additional information between AS boundary routers.
 
 ### Reference Link State ID (optional)
+Size: `32 bits`\
 Included if and only if <a href="#special---referenced-ls-type">Referenced LS Type</a> is non-zero.\
 Additional information concerning the advertised external route can be found in the LSA having <a href="#ls-type">LS Type</a> equal to <a href="#special---referenced-ls-type">Referenced LS Type</a>, `Link State ID` equal to `Referenced Link State ID`, and `Advertising Router` the same as in the <a href="#as-external-lsa-header">AS-external LSA</a> link-state header. Is not used by the OSPF protocol, but can be used to communicate information between AS boundary routers.
 
@@ -351,18 +376,23 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### Rtr Priority
+Size: `16 bits`\
 See <a href="OSPF-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
 
 ### Options
+Size: `24 bits`\
 See <a href="OSPF-Headers#options">OSFP Headers - Options</a> for more info.
 
 ### Link-local Interface Address
+Size: `128 bits`\
 The originating router's link-local interface address on the link.
 
 ### \#prefixes
+Size: `32 bits`\
 The number of IPv6 address prefixes.
 
 ### Prefix LSA
+Size: `32`/`64`/`96`/`128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be 0.
 
@@ -380,28 +410,27 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 ap
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |               Referenced Advertising Router                   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                               |
-+-                          Prefix LSA                         -+
-|                                                               |
+|                           Prefix LSA                          |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|                                                               |
-+-                          Prefix LSA                         -+
-|                                                               |
+|                           Prefix LSA                          |
 |                               ...                             |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 ### \#Prefixes
+Size: `16 bits`\
 The number of `Prefix LSA` entries.
 
 ### Referenced LS Type, Link State ID and Advertising Router
-Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
+Size: `16 + 32 + 32 bits`\
+Identify the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
 If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
 - `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's <a href="OSPF-Headers#designated-router-id">Designated Router</a>.
 - `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSPF-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
+Size: `32`/`64`/`96`/`128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be <a href="#special---metric">Metric</a>.
