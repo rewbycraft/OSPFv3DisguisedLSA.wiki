@@ -19,7 +19,7 @@ Size: `8 bits`\
 Version ID. Must be 3.
 
 ### Type
-Size: `8 bits`\
+Size: `8 bits`
 
 | **Type** | **Packet** |
 |:--------:|:---------- |
