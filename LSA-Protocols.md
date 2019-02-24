@@ -1,6 +1,6 @@
 ## Checksum Computation
 Link: <a href="https://tools.ietf.org/html/rfc905#annex-B">OSFP-905 annex B</a>\
-The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the full LSA (header + content), excluding the <a href="LSA-Headers#age">Age</a> field. Note that all calculations are done in **one's complement notation**. Also, the initial value of the checksum field is `0`.\
+The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the full LSA (header + content), excluding the <a href="LSA-Headers#ls-age">LS Age</a> field. Note that all calculations are done in **one's complement notation**. Also, the initial value of the checksum field is `0`.\
 Algorithm:
 ```
 uint8_t[] msg = ...;
