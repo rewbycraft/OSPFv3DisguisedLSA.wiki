@@ -173,7 +173,8 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSFP-5340 appen
 See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
-Size: `8 bits`\
+Size: `8 bits`
+
 | **Type** | **Description** |
 |:---:|:------------------------------------------ |
 |  1  | Point-topoint connection to another router |
