@@ -3,7 +3,7 @@ Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPG-2460 sectio
 The checksum is calculated by adding the following values in mod 16 using one's complement:
 - <a href="#ipv6-pseudo-header">IPv6 Pseudo Header</a>
 - The full <a href="OSPF-Headers">OSPF Header</a>, including the entire contents.
-Note: the checksum field of the <a href="OSPF-Header#general-ospf-header">OSPF Header is set to `0` before the computation.
+Note: the checksum field of the <a href="OSPF-Header#general-ospf-header">OSPF Header</a> is set to `0` before the computation.
 
 ## IPV6 Pseudo Header
 ```
