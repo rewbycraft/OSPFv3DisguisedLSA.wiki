@@ -99,7 +99,7 @@ In our case, use `10`.
 ### Router Dead Interval
 Size: `16 bits`\
 The number of seconds before declaring a silent router down.
-In our case, use 40.
+In our case, use `40`.
 
 ### Designated Router ID
 Size: `32 bits`\
