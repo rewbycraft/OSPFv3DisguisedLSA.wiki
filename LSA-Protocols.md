@@ -57,7 +57,7 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
 9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
 
 
-## LS Sequence Sumber
+## LS Sequence Number
 Link: <a href="https://tools.ietf.org/html/rfc2328#page-120">OSPF-2328 section 12.6.1</a>
 - The sequence number `-N` = `0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1` = `0x80000001` = `InitialSequenceNumber`.
 - When attempting to increment `0x7fffffff` = `MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain. Do not database instance on the neighbor's Link State Retransmission List, and do not acknowledge the received LSA.
