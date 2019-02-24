@@ -1,5 +1,5 @@
 ## IPv6 Header
-Link: <a href="https://en.wikipedia.org/wiki/IPv6_packet">IPv6 packet - Wikipedia</a>
+Link: <a href="https://en.wikipedia.org/wiki/IPv6_packet">Wikipedia - IPv6 packet</a>
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -51,8 +51,17 @@ Specifies the size of the payload in octets, including any extension headers.\
 Must be 0 when a _Hop-by-Hop_ extension header carries a <a href="https://en.wikipedia.org/wiki/IPv6_packet#Jumbogram">Jumbo Payload</a>.
 
 ### Next Header
+Link: <a href="https://en.wikipedia.org/wiki/List_of_IP_protocol_numbers">Wikipedia - List of IP protocol numbers</a>\
 Size: `8 bits`\
-Specifies the type of the next header.
+Specifies the type of the next header. Important values:
+
+| **Values** | **Header** |
+|:----------:|:---------- |
+| 0  | Hop-by-Hop Options Header |
+| 6  | TCP |
+| 17 | UDP |
+| 59 | No next header |
+| 89 | OSPF |
 
 ### Hop Limit
 Size: `8 bits`\
