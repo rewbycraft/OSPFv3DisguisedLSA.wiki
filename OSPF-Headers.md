@@ -144,8 +144,8 @@ The size in bytes of the largest IPv6 datagram that can be sent out to the assoc
 Size: `16 bits`\
 Use: `0b0000 0000 0000 0 I M MS`
 With:
-**I-bit**: Init bit. 1 if it is the first packet.
-**M-bit**: More bit. 1 if there are more packet.
+**I-bit**: Init bit. 1 if it is the first packet.\
+**M-bit**: More bit. 1 if there are more packet.\
 **MS-bit**: Master/slave bit. 1 if the router is the master during the exchange.
 
 ### DD sequence number
