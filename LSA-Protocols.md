@@ -1,3 +1,22 @@
+## Checksum Computation
+Link: <a href="https://tools.ietf.org/html/rfc905#annex-B">OSFP-905 annex B</a>\
+The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%27s_checksum">Fletcher's checksum</a> of the full LSA (header + content), excluding the <a href="LSA-Headers#age">Age</a> field. Note that all calculations are done in **one's complement notation**. Also, the initial value of the checksum field is `0`.\
+Algorithm:
+```
+uint8_t[] msg = ...;
+int L = msg.length;
+int n = position of the first octet of the checksum parameter.
+uint8_t C1 = 0, C2 = 0;
+for (int i = 0; i < L; i++) {
+    C0 = (C0 + msg[i]) mod 255;
+    C1 = (C1 + C0) mod 255;
+}
+uint8_t X = -C1 + (L - n  ) * C0
+uint8_t Y =  C1 - (L - n+1) * C0
+return (u_int16) (X << 8) | Y;
+```
+See the note in <a href="https://tools.ietf.org/html/rfc905#annex-B.4.3">OSFP-905 annex B.4.3</a> over checking the checksum.
+
 ## LSA Flooding
 link: https://tools.ietf.org/html/rfc2328#section-13 \
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
