@@ -19,7 +19,7 @@ Size: `8 bits`\
 Version ID. Must be 3.
 
 ### Type
-Size: `8 bits`
+Size: `8 bits`\
 
 | **Type** | **Packet** |
 |:--------:|:---------- |
@@ -154,7 +154,7 @@ Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
 ### LSA
-Size: see <a href="LSA-Headers">LSA Headers</a>
+Size: see <a href="LSA-Headers">LSA Headers</a>\
 See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
@@ -205,7 +205,7 @@ Size: `32 bits`\
 The number of LSAs included in the update.
 
 ### LSAs
-Size: see <a href="LSA-Headers">LSA Headers</a>
+Size: see <a href="LSA-Headers">LSA Headers</a>\
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
@@ -220,7 +220,6 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 app
 |                              ...                              |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
-```
-### LSAs
-Size: see <a href="LSA-Headers">LSA Headers</a>
+```### LSAs
+Size: see <a href="LSA-Headers">LSA Headers</a>\
 See <a href="LSA-Headers">LSA Headers</a> for more info.
