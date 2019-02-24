@@ -16,7 +16,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 app
 
 ### Version
 Size: `8 bits`\
-Version ID. Must be 3.
+Version ID. Must be `3`.
 
 ### Type
 Size: `8 bits`
@@ -40,7 +40,7 @@ The ID of the source router.
 ### Area ID
 Size: `32 bits`\
 The ID of the area of the source and target router.
-In our case, use 0 (backbone).
+In our case, use `0` (backbone).
 
 ### Checksum
 Size: `16 bits`\
@@ -49,11 +49,11 @@ Checksum field used for error checking. See <a href="OSPF-Protocols#checksum-cal
 
 ### Instance ID
 Size: `8 bits`\
-Must be 0.
+Must be `0`.
 
 ### Reserved
 Size: `8 bits`\
-Fields reserved for extension. **Should** be 0, **must** be ignored.
+Fields reserved for extension. **Should** be `0`, **must** be ignored.
 
 
 ## Hello Packet
@@ -103,11 +103,11 @@ In our case, use `40`.
 
 ### Designated Router ID
 Size: `32 bits`\
-In our case, use 0.0.0.0.
+In our case, use `0.0.0.0`.
 
 ### Backup Designated Router ID
 Size: `32 bits`\
-In our case, use 0.0.0.0.
+In our case, use `0.0.0.0`.
 
 ### Neighbor ID
 Size: `32 bits`\
@@ -142,7 +142,7 @@ Size: `16 bits`\
 The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation.
 
 ### Database Options
-Size: `16 bits`\
+Size: `16 bits`
 ```
  0                   1
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5
