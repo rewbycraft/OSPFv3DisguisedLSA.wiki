@@ -15,7 +15,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.2">OSFP-5340 app
 |        LS Checksum            |             Length            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-Each LSA is uniquely identifiable by the Link State ID, LS type and Advertising Router.
+Each LSA requested is specified by its <a href="#ls-type">LS Type</a>, <a href="#link-state-id">Link State ID</a> and <a href="#advertising-router">Advertising Router</a>.
 
 ### LS Age
 The time in seconds since the LSA was originated.
