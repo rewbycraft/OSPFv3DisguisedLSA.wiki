@@ -99,8 +99,8 @@ In our case, use 0.0.0.0.
 List of all neighbors on this link (should be only one neighbor in our case).
 
 
-## Database Description Packet
-Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.23/a>\
+## Database Description Packet Header
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.3</a>\
 <a href="#Type">Type</a> = 2
 ```
  0                   1                   2                   3
