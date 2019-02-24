@@ -327,10 +327,9 @@ Additional information concerning the advertised external route can be found in 
 
 ## NSSA LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.8">OSFP-5340 appendix A.4.8</a>\
-<a href="#ls-type">LS Type</a> = `0x2007`
-Originated by AS boundary routers within an NSSA. Describedestinations external to the AS that might be propogated outside the NSSA. Is exactly the same as an <a href="">AS External LSA</a>
+<a href="#ls-type">LS Type</a> = `0x2007`\
+Originated by AS boundary routers within an NSSA. Describe destinations external to the AS that may or may not be propogated outside the NSSA. Is exactly the same as an <a href="">AS External LSA</a>.
 
-**TODO**
 
 ## Link-LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 appendix A.4.9</a>\
