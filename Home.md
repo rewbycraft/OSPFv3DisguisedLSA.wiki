@@ -1,4 +1,3 @@
-# Headers
 ## IPv6 header
 Link: <a href="https://en.wikipedia.org/wiki/IPv6_packet">IPv6 packet - Wikipedia</a>
 ```
