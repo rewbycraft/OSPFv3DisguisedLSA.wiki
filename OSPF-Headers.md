@@ -1,5 +1,5 @@
 ## General OSPF header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.1
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 appendix A.3.1</a>
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -50,8 +50,8 @@ Fields reserved for extension. **Should** be 0, **must** be ignored.
 
 
 ## Hello Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.2 \
-`type` = 1
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.2">OSPF-5340 appendix A.3.2</a>\
+<a href="#Type">Type</a> = 1
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -79,11 +79,11 @@ Router priority. In our case, use 1.
 
 ### Options
 In our case, use:
-`0001 0001 0011` = `0x000113`
+`0b0001 0001 0011` = `0x000113`
 
 ### Hello Interval
 The number of seconds between this router's Hello packets.
-In our case, use 10.
+In our case, use `10`.
 
 ### Router Dead Interval
 The number of seconds before declaring a silent router down.
@@ -96,12 +96,12 @@ In our case, use 0.0.0.0.
 In our case, use 0.0.0.0.
 
 ### Neighbor ID
-List of all neighbors on this link. (should be only one neighbor in our case).
+List of all neighbors on this link (should be only one neighbor in our case).
 
 
 ## Database Description Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.3 \
-`type` = 2
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.23/a>\
+<a href="#Type">Type</a> = 2
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -132,7 +132,7 @@ Same as Hello packet.
 The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation. **TODO**
 
 ### Database Options
-Use: `0000 0000 0000 0 I M MS`
+Use: `0b0000 0000 0000 0 I M MS`
 With:
 **I-bit**: Init bit. 1 if it is the first packet.
 **M-bit**: More bit. 1 if there are more packet.
@@ -147,8 +147,8 @@ See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
 ## Link State Request Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.4 \
-`type` = 3
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.4">OSPF-5340 appendix A.3.4</a>\
+<a href="#Type">Type</a> = 3
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -173,8 +173,8 @@ The originating router.
 
 
 ## Link State Update Packet
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.5 \
-`type` = 5
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.5">OSPF-5340 appendix A.3.5</a>\
+<a href="#Type">Type</a> = 4
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
@@ -193,8 +193,10 @@ The number of LSAs included in the update.
 ### LSAs
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
-## Link State Acknowledgement Header
-Link: https://tools.ietf.org/html/rfc5340#appendix-A.3.6
+
+## Link State Acknowledgement Packet Header
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 appendix A.3.6</a>
+<a href="#Type">Type</a> = 5
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
