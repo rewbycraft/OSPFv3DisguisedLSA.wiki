@@ -61,7 +61,8 @@ The ID of the link. Similar to <a href="OSPF-Headers#router-id">Router ID</a>.
 The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
 
 ### LS Sequence Number
-The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.
+The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.\
+See <a href="LSA-Protocols#ls-sequence-number">LSA Protocol - LS Sequence Number</a> for more info.
 
 ### LS Checksum
 See <a hreg="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
