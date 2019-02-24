@@ -52,8 +52,8 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
 6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
 7. Else, if the received LSA is the same instance as in the database (see <a href="#lsa-priority-and-equality">LSA Priority and Equality</a> section below), then:
     1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
-    2. Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
-8. Else, (database instance is more recent) if the database instance has <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
+    2. Acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
+8. Else, (database instance is more recent) if the database instance has <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.
 9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
 
 
@@ -133,4 +133,4 @@ If the LSAs are different, (according to the rules above), then the routing tabl
 
 
 ## Receiving self-originated LSAs
-If the LSA is newer than the last instance, then advance the LSAs <a href="LSA-Header#ls-sequence-number">LS Sequence Number</a> one past the received sequence number, and originate a new instance of the LSA.
+If the LSA is newer than the last instance, then advance the LSAs <a href="LSA-Headers#ls-sequence-number">LS Sequence Number</a> one past the received sequence number, and originate a new instance of the LSA.
