@@ -18,7 +18,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 app
 Version ID. Must be 3.
 
 ### Type
-| **Type** | **Description** |
+| **Type** | **Packet** |
 |:--------:|:--------------- |
 | 1 | <a href="#hello-packet">Hello</a> |
 | 2 | <a href="#database-description-packet">Database Description</a> |
