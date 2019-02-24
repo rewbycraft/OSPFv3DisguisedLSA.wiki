@@ -20,11 +20,11 @@ Version ID. Must be 3.
 ### Type
 | **Type** | **Description** |
 |:--------:|:--------------- |
-| 1 | Hello packet               |
-| 2 | Database Description       |
-| 3 | Link State Request         |
-| 4 | Link State Update          |
-| 5 | Link State Acknowledgement |
+| 1 | <a href="#hello-packet">Hello</a> |
+| 2 | <a href="#database-description-packet">Database Description</a> |
+| 3 | <a href="#link-state-request-packet">Link State Request</a> |
+| 4 | <a href="#link-state-update-packet">Link State Update</a> |
+| 5 | <a href="#link-state-acknowledgement-packet">Link State Acknowledgement</a> |
 
 ### Packet Length
 The length of the OSPF protocol packet in bytes, including the header.
