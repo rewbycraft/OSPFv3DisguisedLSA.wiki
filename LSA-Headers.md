@@ -100,7 +100,7 @@ The length in bytes of the LSA. Includes the 20-byte LSA header.
 Length of unpadded subnet prefix.
 
 ### PrefixOptions
-We should use `###? 1#00`
+We should use `0b###? 1#00`
 ```
  0  1  2  3  4  5  6  7
 +--+--+--+--+--+-+--+--+
@@ -123,7 +123,7 @@ Only if <a href="#ls-type">LS Type</a> = `0x2009`.
 
 ### Address Prefix
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
-An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary. This encoding consumes ((PrefixLength + 31) / 32) 32 bit words.
+An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary.
 
 
 ### Router LSA Header
@@ -412,9 +412,8 @@ The number of `Prefix LSA` entries.
 ### Referenced LS Type, Link State ID and Advertising Router
 Identifies the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
 If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
-- Prefixes are associated with a <a href="#network-lsa-header">Network LSA</a>.
 - `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's <a href="OSPF-Headers#designated-router-id">Designated Router</a>.
-- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSFP-Headers#router-id">Router ID</a>.
+- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSPF-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
