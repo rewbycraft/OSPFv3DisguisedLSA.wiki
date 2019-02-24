@@ -55,7 +55,7 @@ Indicates function performed by LSA. Uses the following structure:
 |  9  | `0x2009` | <a href="#intra-area-prefix-lsa-header">Intra-Area Prefix LSA</a> |
 
 ### Link State ID
-The ID of the originating router.
+The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
 
 ### Advertising router
 The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
