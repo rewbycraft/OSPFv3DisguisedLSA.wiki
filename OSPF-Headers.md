@@ -60,7 +60,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.2">OSPF-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |  Rtr Priority |                     Options                   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|        10                     |       RouterDeadInterval      |
+|             10                |       RouterDeadInterval      |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                   Designated Router ID                        |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -99,7 +99,7 @@ In our case, use 0.0.0.0.
 List of all neighbors on this link (should be only one neighbor in our case).
 
 
-## Database Description Packet Header
+## Database Description Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.3</a>\
 <a href="#Type">Type</a> = 2
 ```
@@ -126,7 +126,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 app
 ```
 
 ### Options
-Same as Hello packet.
+See <a href="#options">Options</a> for more info.
 
 ### Interface MTU
 The size in bytes of the largest IPv6 datagram that can be sent out to the associated interface without fragmentation. **TODO**
@@ -194,7 +194,7 @@ The number of LSAs included in the update.
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 
-## Link State Acknowledgement Packet Header
+## Link State Acknowledgement Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 appendix A.3.6</a>
 <a href="#Type">Type</a> = 5
 ```
