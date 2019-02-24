@@ -38,9 +38,9 @@ public bool is_valid(uint8_t msg[], int length)
 link: <a href="https://tools.ietf.org/html/rfc2328#section-13">OSPF-2328 section 13</a>\
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
 1. If the checksum is invalid, then discard LSA.
-2. If `LS Type` is unknown, then discard LSA.
-3. If `LS Type` = 5 (AS-external-LSA), and area is stub, then discard LSA.
-4. If `LS Age` = `MaxAge`, no instance in link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
+2. If <a href="LSA-Headers#ls-type">LS Type</a> is unknown, then discard LSA.
+3. If <a href="LSA-Headers#ls-type">LS Type</a> = 5 (AS-external-LSA), and area is stub, then discard LSA.
+4. If <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge`, no instance in the link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
 5. If no instance in the database or the received LSA is more recent, then:
     1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
     2. Otherwise, flood LSA.
@@ -49,20 +49,21 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
     5. Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
     6. If LSA was originated by the receiving router, then activate fight back if needed.
 6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
-7. Else, if the received LSA is the same instance as in the database (see _LSA Priority and Equality_ section below), then:
+7. Else, if the received LSA is the same instance as in the database (see <a href="#lsa-priority-and-equality">LSA Priority and Equality</a> section below), then:
     1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
-    2.  Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
-8. Else, (database instance is more recent) if the database instance has `LS age` = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
+    2. Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
+8. Else, (database instance is more recent) if the database instance has <a href="LSA-Header#ls-age">LS age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
 9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a Link State Update Packet directly to the sending neighbor. 
 
-## LS sequence number
-link: https://tools.ietf.org/html/rfc2328#section-12 (section 12.1.6)\
-- The sequence number `-N = 0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1 = 0x80000001 = InitialSequenceNumber`.
-- When attempting to increment `0x7fffffff = MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain. Do not database instance on the neighbor's Link State Retransmission List, and do not acknowledge the received LSA.
+
+## LS Sequence Sumber
+link: <a href="https://tools.ietf.org/html/rfc2328#page120">OSPF-2328 section 12.6.1</a>\
+- The sequence number `-N` = `0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1` = `0x80000001` = `InitialSequenceNumber`.
+- When attempting to increment `0x7fffffff` = `MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain. Do not database instance on the neighbor's Link State Retransmission List, and do not acknowledge the received LSA.
 
 
 ## LSA Priority and Equality
-link: https://tools.ietf.org/html/rfc2328#section-13 (section 13.1)\
+link: <a href="https://tools.ietf.org/html/rfc2328#page-146">OSPF-2328 section 13.1</a>\
 An LSA is regarded newer if (in order):
 1. `LS sequence number` is newer.
 2. `LS Checksum` is higher
@@ -72,12 +73,12 @@ If none of these hold, then the two LSAs are regarded equal.
 
 
 ## Install LSA
-link: https://tools.ietf.org/html/rfc2328#section-13 (section 13.12\
+link: <a href="https://tools.ietf.org/html/rfc2328#page-147">OSPF-2328 section 13.2</a>\
 Only install when at least one of the following holds:
 - The LSAs Option fields have changed.
 - One of the LSA instances has `LS Age` set to `MaxAge`, and the other does not.
 - The length field of the LSA header has changed.
-- The body of the LSA (anything outside the LSA header) has changed. This includes `LS Sequence Number` and `LS Checksum`.
+- The body of the LSA (anything outside the LSA header) has changed. This includes <a href="LSA-Header#ls-sequence-number">LS Sequence Number</a> and <a href="LSA-Header#ls-checksum">LS Checksum</a>.
 If the LSAs are different, (according to the rules above), then the routing table will be updated.
 
 ## Check Acknowledgement
@@ -102,24 +103,24 @@ If the LSAs are different, (according to the rules above), then the routing tabl
       <br>but not flooded back to
       <br>the receiving interface</td>
     <td>Send delayed ack if received from
-      <br>`Designated Router`
+      <br><a href="OSPF-Header#designated-router-id">Designated Router</a>
       <br>Otherwise do nothing.</td>
     <td>Send delayed ack</td>
   </tr>
   <tr>
-    <td>LSA is a duplicate, and was
+    <td>LSA is a duplicate and was
       <br>treated as an implied ack</td>
     <td>Send delayed ack</td>
     <td>No ack sent</td>
   </tr>
   <tr>
-    <td>LSA is a duplicate, and was
+    <td>LSA is a duplicate and was
       <br>not treaded as implied ack</td>
     <td>Send direct ack</td>
     <td>Send direct ack</td>
   </tr>
   <tr>
-    <td>LSAs `LS age` is equal to `MaxAge`,
+    <td>LSAs <a href="LSA-Headers#ls-age">LS age</a> is equal to `MaxAge`,
       <br>there is no current instance of
       <br>the LSA in the database, and none
       <br>of the router's neighbors are in
@@ -131,4 +132,4 @@ If the LSAs are different, (according to the rules above), then the routing tabl
 
 
 ## Receiving self-originated LSAs
-If the LSA is newer than the last instance, then advance the LSAs `LS Sequence Number` one past the received sequence number, and originate a new instance of the LSA.
+If the LSA is newer than the last instance, then advance the LSAs <a href="LSA-Header#ls-sequence-number">LS Sequence Number</a> one past the received sequence number, and originate a new instance of the LSA.
