@@ -105,25 +105,26 @@ We should use `0b###? 1#00`. **TODO**
 ```
 **NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.\
 **LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
-**x bit**: Depreciated. Should be set to 0, must never be ignored.\
+**x bit**: Depreciated. Should be set to `0`, must never be ignored.\
 **P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
-**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be 0 (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
+**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be `0` (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
 
 ### Special
 Size: `16 bits`\
-By default 0. Can have one of the followng purposes:
+By default `0`. Can have one of the followng purposes:
 #### Special - Referenced LS Type
- <a href="#ls-type">LS Type</a> = `0x4005`.\
+Only if <a href="#ls-type">LS Type</a> = `0x4005`.\
 If non-zero, an LSA with this <a href="#ls-type">LS Type</a> is to be associated with this LSA.
 #### Special - Metric
 Only if <a href="#ls-type">LS Type</a> = `0x2009`.
 
 ### Address Prefix
+Size: `32/64/96/128 bits`\
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary.
 
 ### Router LSA Header
-Size: `32`/`64`/`96`/`128 bits`\
+Size: `32/64/96/128 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type">LS Type</a> = `0x2001`
 ```
@@ -161,7 +162,7 @@ Size: `8 bits`
 +-+-+-+--+-+-+-+-+
 ```
 **Nt bit**: if set, then this router is an NSSA border router.\
-**x bit**: deprecated. Should be set to 0 **and ignored when received**.\
+**x bit**: deprecated. Should be set to `0` **and ignored when received**.\
 **B bit**: if set, then the router is an area border router.\
 **E bit**: if set, then the router is an AS boundary router.\
 **V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.
@@ -239,9 +240,9 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-C.2">OSFP-5340 appen
 The cost of the route.
 
 ### Prefix LSA
-Size: `32`/`64`/`96`/`128 bits`\
+Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
-The <a href="#special">Special</a> field should be 0.
+The <a href="#special">Special</a> field should be `0`.
 
 
 ## Inter-Area-Router LSA Header
@@ -317,7 +318,7 @@ Size: `24 bits`\
 The cost of this route. Interpretation depends on the _E bit_ in <a href="#sub-options">Sub Options</a>
 
 ### Prefix LSA
-Size: `32`/`64`/`96`/`128 bits`\
+Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> should be <a href="#special---referenced-ls-type">Referenced LS Type</a>.
 
@@ -392,9 +393,9 @@ Size: `32 bits`\
 The number of IPv6 address prefixes.
 
 ### Prefix LSA
-Size: `32`/`64`/`96`/`128 bits`\
+Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
-The <a href="#special">Special</a> field should be 0.
+The <a href="#special">Special</a> field should be `0`.
 
 
 ## Intra-Area-Prefix LSA Header
@@ -431,6 +432,6 @@ If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
 - `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSPF-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
-Size: `32`/`64`/`96`/`128 bits`\
+Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be <a href="#special---metric">Metric</a>.
