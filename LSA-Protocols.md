@@ -47,7 +47,7 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
     2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
-    5. Possibly acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back (see <a href="#send-acknowledgement">Send acknowledgement</a>).
+    5. Acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
     6. If LSA was originated by the receiving router, then activate fight back if needed.
 6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
 7. Else, if the received LSA is the same instance as in the database (see <a href="#lsa-priority-and-equality">LSA Priority and Equality</a> section below), then:
