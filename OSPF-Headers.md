@@ -163,15 +163,14 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.4">OSPF-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                                 ...                           |
 ```
-Each LSA requested is specified by its `LS Type`, `Link State ID` and `Advertising Router`
 ### LS Type
 See <a href="LSA-Headers#ls-type">LSA Headers - LS Type</a> for more info.
 
 ### Link State ID
-Used for unique identifiability.
+See <a href="LSA-Headers#link-state-id">LSA Headers - Link State ID</a> for more info.
 
 ### Advertising Router
-The originating router.
+The <a href="#router-id">Router ID</a> of the originating router.
 
 
 ## Link State Update Packet
