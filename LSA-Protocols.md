@@ -35,35 +35,35 @@ public bool is_valid(uint8_t msg[], int length)
 
 
 ## LSA Flooding
-link: <a href="https://tools.ietf.org/html/rfc2328#section-13">OSPF-2328 section 13</a>\
+Link: <a href="https://tools.ietf.org/html/rfc2328#section-13">OSPF-2328 section 13</a>\
 Here is described how the flowing of an LSA works. If an LSA is discarded, then the routine stops immediately.
 1. If the checksum is invalid, then discard LSA.
 2. If <a href="LSA-Headers#ls-type">LS Type</a> is unknown, then discard LSA.
-3. If <a href="LSA-Headers#ls-type">LS Type</a> = `5` (<a href="LSA-Headers#as-external-lsa-header">AS-External LSA</a>), and area is stub, then discard LSA.
+3. If <a href="LSA-Headers#ls-type">LS Type</a> = <a href="LSA-Headers#as-external-lsa-header">5</a>, and area is stub, then discard LSA.
 4. If <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge`, no instance in the link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
 5. If no instance in the database or the received LSA is more recent, then:
     1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
     2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
-    5. Possibly acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgment-packet">Link State Acknowledge</a> back (see <a href="#send-acknowledgement>Send acknowledgement</a>).
+    5. Possibly acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back (see <a href="#send-acknowledgement>Send acknowledgement</a>).
     6. If LSA was originated by the receiving router, then activate fight back if needed.
 6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
 7. Else, if the received LSA is the same instance as in the database (see <a href="#lsa-priority-and-equality">LSA Priority and Equality</a> section below), then:
     1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
     2. Possibly acknowledge LSA by sending Link State Acknowledge packed back (see _Send acknowledgement_ section below).
-8. Else, (database instance is more recent) if the database instance has <a href="LSA-Header#ls-age">LS age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
-9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a Link State Update Packet directly to the sending neighbor. 
+8. Else, (database instance is more recent) if the database instance has <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.\
+9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
 
 
 ## LS Sequence Sumber
-link: <a href="https://tools.ietf.org/html/rfc2328#page120">OSPF-2328 section 12.6.1</a>\
+Link: <a href="https://tools.ietf.org/html/rfc2328#page-120">OSPF-2328 section 12.6.1</a>
 - The sequence number `-N` = `0x80000000` is reserved. The smallest and oldest sequence number is therefore `-N + 1` = `0x80000001` = `InitialSequenceNumber`.
 - When attempting to increment `0x7fffffff` = `MaxSequenceNumber`, the current instance of LSA must first be flushed from the routing domain. Do not database instance on the neighbor's Link State Retransmission List, and do not acknowledge the received LSA.
 
 
 ## LSA Priority and Equality
-link: <a href="https://tools.ietf.org/html/rfc2328#page-146">OSPF-2328 section 13.1</a>\
+Link: <a href="https://tools.ietf.org/html/rfc2328#page-146">OSPF-2328 section 13.1</a>\
 An LSA is regarded newer if (in order):
 1. `LS sequence number` is newer.
 2. `LS Checksum` is higher
@@ -73,12 +73,12 @@ If none of these hold, then the two LSAs are regarded equal.
 
 
 ## Install LSA
-link: <a href="https://tools.ietf.org/html/rfc2328#page-147">OSPF-2328 section 13.2</a>\
+Link: <a href="https://tools.ietf.org/html/rfc2328#page-147">OSPF-2328 section 13.2</a>\
 Only install when at least one of the following holds:
 - The LSAs Option fields have changed.
-- One of the LSA instances has `LS Age` set to `MaxAge`, and the other does not.
+- One of the LSA instances has <a href="LSA-Headers#ls-age">LS Age</a> set to `MaxAge`, and the other does not.
 - The length field of the LSA header has changed.
-- The body of the LSA (anything outside the LSA header) has changed. This includes <a href="LSA-Header#ls-sequence-number">LS Sequence Number</a> and <a href="LSA-Header#ls-checksum">LS Checksum</a>.
+- The body of the LSA (anything outside the LSA header) has changed. This includes <a href="LSA-Headers#ls-sequence-number">LS Sequence Number</a> and <a href="LSA-Headers#ls-checksum">LS Checksum</a>.
 If the LSAs are different, (according to the rules above), then the routing table will be updated.
 
 ## Check Acknowledgement
@@ -103,21 +103,21 @@ If the LSAs are different, (according to the rules above), then the routing tabl
       <br>but not flooded back to
       <br>the receiving interface</td>
     <td>Send delayed ack if received from
-      <br><a href="OSPF-Header#designated-router-id">Designated Router</a>
+      <br><a href="OSPF-Headers#designated-router-id">Designated Router</a>
       <br>Otherwise do nothing.</td>
-    <td>Send delayed ack</td>
+    <td>Send delayed <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
   <tr>
     <td>LSA is a duplicate and was
       <br>treated as an implied ack</td>
-    <td>Send delayed ack</td>
+    <td>Send delayed <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
     <td>No ack sent</td>
   </tr>
   <tr>
     <td>LSA is a duplicate and was
       <br>not treaded as implied ack</td>
-    <td>Send direct ack</td>
-    <td>Send direct ack</td>
+    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
   <tr>
     <td>LSAs <a href="LSA-Headers#ls-age">LS age</a> is equal to `MaxAge`,
@@ -125,8 +125,8 @@ If the LSAs are different, (according to the rules above), then the routing tabl
       <br>the LSA in the database, and none
       <br>of the router's neighbors are in
       <br> thestates `Exchange` or `Loading`</td>
-    <td>Send direct ack</td>
-    <td>Send direct ack</td>
+    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
 </table>
 
