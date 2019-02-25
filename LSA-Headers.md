@@ -96,18 +96,19 @@ Length of unpadded subnet prefix.
 
 ### PrefixOptions
 Size: `8 bits`\
-We should use `0b###? 1#00`. **TODO**
+We should use `0b##?? 1#00`. **TODO**
 ```
  0  1  2  3  4  5  6  7
 +--+--+--+--+--+--+--+--+
-|  |  |  |DN| P| x|LA|NU|
+|  |  | N|DN| P| x|LA|NU|
 +--+--+--+--+--+--+--+--+
 ```
-**NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.\
-**LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
-**x bit**: Depreciated. Should be set to `0`, must never be ignored.\
+**N bit**: Used as a hint on which IP version to use. Can be ignored.\
+**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be `0` (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).\
 **P bit**: Propagate bit. Set on NSSA area prefixes that should be readvertised by the translating NSSA area border.\
-**DN bit**: Not completely clear, but has something to do with ignoring border router discovery. In our case, should be `0` (<a href="https://tools.ietf.org/html/rfc4576#section-4">OSPF-4576 section 4</a>).
+**x bit**: Depreciated. Should be set to `0`, must never be ignored.\
+**LA bit**: Local address bit. If set, then the prefix is an IPv6 interface address of the Advertising router.\
+**NU bit**: No unicast bit. If set, then exclude prefix from IPv6 unicast calculations.
 
 ### Special
 Size: `16 bits`\
