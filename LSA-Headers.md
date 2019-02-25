@@ -71,7 +71,7 @@ See <a href="LSA-Protocols#ls-sequence-number">LSA Protocol - LS Sequence Number
 
 ### LS Checksum
 Size: `16 bits`\
-See <a hreg="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
+See <a href="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
 Note that this checksum is different compared to the checksum usesed in the <a href="OSPF-Headers#general-ospf-header">General OSPF Header</a>.
 
 ### Length
