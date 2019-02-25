@@ -10,7 +10,7 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 app
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                            Area ID                            |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-|           Checksum            |  Instance ID  |    Reserved   |
+|           Checksum            |  Instance ID  |       0       |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
 
@@ -224,5 +224,6 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 app
 |                              ...                              |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 |                              ...                              |
-```### LSAs
+```
+### LSAs
 See <a href="LSA-Headers">LSA Headers</a> for more info.
