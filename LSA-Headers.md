@@ -123,8 +123,7 @@ Size: `32/64/96/128 bits`\
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary.
 
-### Router LSA Header
-Size: `32/64/96/128 bits`\
+## Router LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type">LS Type</a> = `0x2001`
 ```
@@ -176,11 +175,11 @@ See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 Size: `8 bits`
 
 | **Type** | **Description** |
-|:---:|:------------------------------------------ |
-|  1  | Point-topoint connection to another router |
-|  2  | Connection to a transit network            |
-|  3  | Reserved                                   |
-|  4  | Virtual link                               |
+|:--------:|:--------------- |
+|  1  | Point-to-point connection to another router |
+|  2  | Connection to a transit network             |
+|  3  | Reserved                                    |
+|  4  | Virtual link                                |
 
 ### Metric
 Size: `16 bits`\
