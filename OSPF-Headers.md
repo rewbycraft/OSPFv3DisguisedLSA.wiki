@@ -90,7 +90,7 @@ Router priority. In our case, use 1.
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSPF-5340 appendix A.2</a>\
 Size: `24 bits`
 ```
- 0                  1                     2
+ 0                   1                     2
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5  6 7 8  9 0 1 2 3
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+--+-+-+-+-+--+
 |              0              |AF|*|*|DC|R|N|x|E|V6|
@@ -98,7 +98,7 @@ Size: `24 bits`
 ```
 **AF bit**: Must be set if it supports IPv6.\
 **\* bit**: Reserved for migration of OSPFv2 protocol.\
-**DC bit**: Describes handeling of demand circuits. (?)\
+**DC bit**: Describes handling of demand circuits. (?)\
 **R bit**: Router bit. Set if, then the originator is an active router.\
 **N bit**: Set if the router is attached to an NSSA.\
 **x bit**: Deprecated. Must be `0`, must not be read.\
