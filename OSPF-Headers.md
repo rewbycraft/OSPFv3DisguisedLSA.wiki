@@ -87,6 +87,7 @@ Size: `8 bits`\
 Router priority. In our case, use 1.
 
 ### Options
+Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSPF-5340 appendix A.2</a>\
 Size: `24 bits`\
 In our case, use:
 `0b0001 0001 0011` = `0x000113`
