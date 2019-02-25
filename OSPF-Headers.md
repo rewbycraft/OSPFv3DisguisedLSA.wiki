@@ -84,7 +84,7 @@ Is session dependent.
 
 ### Rtr Priority
 Size: `8 bits`\
-Router priority. In our case, use 1.
+Router priority. In our case, use `1`.
 
 ### Options
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSPF-5340 appendix A.2</a>\
