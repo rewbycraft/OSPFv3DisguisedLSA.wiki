@@ -88,7 +88,22 @@ Router priority. In our case, use 1.
 
 ### Options
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSPF-5340 appendix A.2</a>\
-Size: `24 bits`\
+Size: `24 bits`
+```
+ 0                  1                     2
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5  6 7 8  9 0 1 2 3
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+--+-+-+-+-+--+
+|              0              |AF|*|*|DC|R|N|x|E|V6|
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+--+-+-+--+-+-+-+-+--+
+```
+**AF bit**: Must be set if it supports IPv6.\
+**\* bit**: Reserved for migration of OSPFv2 protocol.\
+**DC bit**: Describes handeling of demand circuits. (?)\
+**R bit**: Router bit. Set if, then the originator is an active router.\
+**N bit**: Set if the router is attached to an NSSA.\
+**x bit**: Deprecated. Must be `0`, must not be read.\
+**E bit**: Describes AS-external LSA flooding. (?)\
+**V6**: If not set, then this router should be excluded from IPv6 routing calculations.\
 In our case, use:
 `0b0001 0001 0011` = `0x000113`
 
