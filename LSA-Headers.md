@@ -163,9 +163,9 @@ Size: `8 bits`
 ```
 **Nt bit**: if set, then this router is an NSSA border router.\
 **x bit**: deprecated. Should be set to `0` **and ignored when received**.\
-**B bit**: if set, then the router is an area border router.\
+**V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.\
 **E bit**: if set, then the router is an AS boundary router.\
-**V bit**: if set, then the router is an endpoint of one or more fully adjacent virtual links.
+**B bit**: if set, then the router is an area border router.
 
 ### Options
 Size: `24 bits`\
