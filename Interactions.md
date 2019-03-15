@@ -1,6 +1,6 @@
 ## Establish connection from A to B
 - A sends a <a href="OSPF-Headers#hello-packet">hello packet</a> to B.
-- B sends an <a href="OSPF-Headers#database-description-packet">ack</a> to A.
+- B sends an <a href="LSA-Protocols#check-acknowledgement">ack</a> to A.
 
 Notes:
 - `HelloInterval` and `RouterDeadInterval` must be equal for both A and B.
