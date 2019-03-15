@@ -1,3 +1,18 @@
-# OSPFv3
-## <a herf="OSPF-Headers#hello-packet">Hello Packet</a>
-some text
+## Establish connection from A to B
+- A sends a <a href="OSPF-Headers#hello-packet">hello packet</a> to B.
+- B sends a <a href="OSPF-Headers#hello-packet">hello packet</a> to A.
+
+Notes:
+- `HelloInterval` and `RouterDeadInterval` must be equal for both A and B.
+- Must be established bi-directional.
+
+## Maintain connection from A to B
+A sends a <a href="OSPF-Headers#hello-packet">hello packet</a> every `HelloInterval` seconds.
+
+Notes:
+- Must be maintained bi-directional.
+
+## Database exchange from A to B
+- A sends a series of <a href="OSPF-Headers#database-description-packet">Database Description Packets</a> to B.
+- B sends a <a href="OSFP-Header#link-state-acknowledgement-packet">Link State Acknowledgement Packet</a>
+
