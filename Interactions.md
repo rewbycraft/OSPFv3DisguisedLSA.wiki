@@ -14,5 +14,5 @@ Notes:
 
 ## Database exchange from A to B
 - A sends a series of <a href="OSPF-Headers#database-description-packet">Database Description Packets</a> to B.
-- B sends a <a href="OSFP-Headers#link-state-acknowledgement-packet">Link State Acknowledgement Packet</a>
+- B sends a <a href="OSPP-Headers#link-state-acknowledgement-packet">Link State Acknowledgement Packet</a>
 
