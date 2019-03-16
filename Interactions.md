@@ -15,7 +15,7 @@ Notes:
 Every router floods a <a href="OSPF-Headers#hello-packet">Hello Packet</a> every `HelloInterval` seconds.
 
 Notes:
-- `HelloInterval` and `RouterDeadInterval` must be equal for all routers in the (stub) network.
+- `HelloInterval` (default is 10 sec) and `RouterDeadInterval` (default is 40 sec) must be equal for all routers in the (stub) network.
 - Must be maintained bi-directional.
 - Other routers assume that this router is down after not receiving a <a href="OSPF-Headers#hello-packet">Hello Packet</a> for `RouterDeadInterval` seconds.
 
@@ -34,5 +34,10 @@ Describes how two routers exchange their databases. Note that all messages do NO
 - The slave sends a <a href="OSPF-Headers#link-state-request-packet">LS Request Packet</a> with containing the headers of all packets it doesn't have.
 - The slave sends a <a href="OSPF-Headers#link-state-update-packet">LS Update Packet</a> containing the detailed information of the packets specified by the <a href="OSPF-Headers#link-state-request-packet">LS Request Packet</a> previously send by the master.
 - The master does the same.
-- The connection terminates.
+- Both accept other (OSPF) packets again.
+- Both `A` and `B` send a <a href="OSPF-Headers#link-state-acknowledgement-packet">LS Acknowledgement Packet</a> containing the headers the received data.
+
+Note:
+- The last <a href="OSPF-Headers#link-state-acknowledgement-packet">LS Acknowledgement Packet</a> can be queued and send later instead of direcly.
+- Acknowledgement Packets from multiple requests can be combined or split into multiple Acknowledgement Packets.
 
