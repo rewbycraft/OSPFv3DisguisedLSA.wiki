@@ -124,6 +124,7 @@ Size: `32/64/96/128 bits`\
 Subnet prefix padded with zeroes. The size of this field is a multiple of 32 bits, with minimal 32 and maximal 128 bits.\
 An encoding of the prefix itself as an even multiple of 32-bit words, padding with zeroes as necessary.
 
+
 ## Router LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.3">OSFP-5340 appendix A.4.3</a>\
 <a href="#ls-type">LS Type</a> = `0x2001`
@@ -198,6 +199,9 @@ The <a href="OSPF-Headers#interface-id">Interface ID</a> of the neighbor which i
 Size: `32 bits`\
 The <a href="OSPF-Headers#router-id">Router ID</a> of the neighbor which is connected to the link described by the LSA.
 
+### ...
+The fields `Type` through `Neighbor Router ID` might be repeated multiple times.
+
 
 ## Network LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 appendix A.4.4</a>\
@@ -219,6 +223,9 @@ See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
 ### Attached Router
 Size: `32 bits`\
 The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
+
+### ...
+The `Attached Router` field might be repeated several times (not completely sure).
 
 
 ## Inter-Area-Prefix LSA Header
@@ -398,6 +405,9 @@ Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be `0`.
 
+### ...
+The `Prefix LSA` field might be repeated several times.
+
 
 ## Intra-Area-Prefix LSA Header
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.10">OSFP-5340 appendix A.4.10</a>\
@@ -440,3 +450,6 @@ If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
 Size: `32/64/96/128 bits`\
 See <a href="#prefix-lsa-header">Prefix LSA Header</a> for more info.\
 The <a href="#special">Special</a> field should be <a href="#special---metric">Metric</a>.
+
+### ...
+The `Prefix LSA` field might be repeated several times.
