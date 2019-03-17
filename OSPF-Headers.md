@@ -129,6 +129,9 @@ In our case, use `0.0.0.0`.
 Size: `32 bits`\
 List of all neighbors on this link (should be only one neighbor in our case).
 
+### ...
+The Neighbor ID field might be repeated several times (not completely sure).
+
 
 ## Database Description Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.3">OSPF-5340 appendix A.3.3</a>\
@@ -176,7 +179,10 @@ Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
 ### LSA
-See <a href="LSA-Headers">LSA Headers</a> for more info.
+Contains the <a href="LSA-Headers">LSA Headers</a> describing the database, so without sub-LSA headers.
+
+### ...
+The LSA field might be repeated several times.
 
 
 ## Link State Request Packet
@@ -206,6 +212,8 @@ See <a href="LSA-Headers#link-state-id">LSA Headers - Link State ID</a> for more
 Size: `32 bits`\
 The <a href="#router-id">Router ID</a> of the originating router.
 
+### ...
+This entire header might be repeated several times.
 
 ## Link State Update Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.5">OSPF-5340 appendix A.3.5</a>\
@@ -227,6 +235,9 @@ The number of LSAs included in the update.
 
 ### LSAs
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
+
+### ...
+The LSAs field might be repeated several times.
 
 
 ## Link State Acknowledgement Packet
