@@ -8,3 +8,4 @@ These wiki pages describe the headers and protocols used in this project.
 ## Protocols
 - <a href="OSPF-Protocols">OSPF Protocols</a>
 - <a href="LSA-Protocols">LSA Protocols</a>
+- <a href="Interactions">Interactions</a>
