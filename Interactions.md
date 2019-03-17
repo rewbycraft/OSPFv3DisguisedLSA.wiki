@@ -1,5 +1,6 @@
 ## General notes
 - If not specified, then the IPv6 destination address must be `ff02::5` (reserved address for OSPF-flooding).
+- In the described interactions, the router `A` will be the router which wants to take the action described, and a router `B` will be on the receiving side of the link (if there is need for such a router).
 
 
 ## Establish connection
@@ -22,7 +23,7 @@ Notes:
 
 
 ## Update Database
-Describes how two routers exchange their databases. Note that <b>all</b> messages do <b>not</a> use the flooding IPv6 address, but the address of the actual destination router as destination address (including the update packets).
+Describes how two routers exchange their databases. Note that <b>all</b> messages do <b>not</b> use the flooding IPv6 address, but the address of the actual destination router as destination address (including the update packets).
 - `A` send an empty <a href="OSPF-Headers#database-description-packet">Database Description Packet</a> and use the flags for <a href="OSPF-Headers#database-options">init, more, and master</a>.
 - `<optional>` `B` sends a similar <a href="OSPF-Headers#database-description-packet">Database Description Packet</a>.
 - For this session, the router with the lowest <a href="OSPF-Headers#dd-sequence-number">DD Sequence Number</a> will be the master. The slave session will be destroyed, if there is any.
