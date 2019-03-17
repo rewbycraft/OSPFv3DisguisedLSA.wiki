@@ -21,11 +21,9 @@ Notes:
 
 
 ## Update Database
-Describes how two routers exchange their databases. Note that all messages do NOT use the flooding IPv6 address, but the address of the actual destination router as destination address.
-
+Describes how two routers exchange their databases. Note that <b>all</b> messages do <b>not</a> use the flooding IPv6 address, but the address of the actual destination router as destination address (including the update packets).
 - `A` send an empty <a href="OSPF-Headers#database-description-packet">Database Description Packet</a> and use the flags for <a href="OSPF-Headers#database-options">init, more, and master</a>.
 - `<optional>` `B` sends a similar <a href="OSPF-Headers#database-description-packet">Database Description Packet</a>.
-- Both `A` and `B` enter a "do-not-disturb" mode, i.e. ignore all (OSPF) packets except those from `A` or `B`.
 - For this session, the router with the lowest <a href="OSPF-Headers#dd-sequence-number">DD Sequence Number</a> will be the master. The slave session will be destroyed, if there is any.
 - The slave router sends it's entire database in one or more <a href="OSPF-Headers#database-description-packet">Database Description Packets</a> (only the LSA headers).
 - The master now does the same.
@@ -34,10 +32,15 @@ Describes how two routers exchange their databases. Note that all messages do NO
 - The slave sends a <a href="OSPF-Headers#link-state-request-packet">LS Request Packet</a> with containing the headers of all packets it doesn't have.
 - The slave sends a <a href="OSPF-Headers#link-state-update-packet">LS Update Packet</a> containing the detailed information of the packets specified by the <a href="OSPF-Headers#link-state-request-packet">LS Request Packet</a> previously send by the master.
 - The master does the same.
-- Both accept other (OSPF) packets again.
 - Both `A` and `B` send a <a href="OSPF-Headers#link-state-acknowledgement-packet">LS Acknowledgement Packet</a> containing the headers the received data.
 
-Note:
-- The last <a href="OSPF-Headers#link-state-acknowledgement-packet">LS Acknowledgement Packet</a> can be queued and send later instead of direcly.
+Notes:
+- The last <a href="OSPF-Headers#link-state-acknowledgement-packet">LS Acknowledgement Packet</a> can be queued and send later instead of directly.
 - Acknowledgement Packets from multiple requests can be combined or split into multiple Acknowledgement Packets.
 
+
+## Flooding LS Updates
+Describes link states updates after initialization.
+- Router `A` sends a <a href="OSPF-Headers#link-state-update-packet">LS Update Packet</a> to all known neighbors.
+- All other routers acknowledge and propagate the packet as described in <a href="LSA-Protocols#check-acknowledgement">LSA Protocols - Check Acknowledgement</a>.
+Special case (fight back mechanism): see <a href="LSA-Protocols#receiving-self-originated-lsas">LSA Protocol - Receiving Self Originated LSAs</a>
