@@ -13,7 +13,6 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.1">OSPF-5340 app
 |           Checksum            |  Instance ID  |    Reserved   |
 +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 ```
-
 ### Version
 Size: `8 bits`\
 Version ID. Must be `3`.
@@ -130,7 +129,7 @@ Size: `32 bits`\
 List of all neighbors on this link (should be only one neighbor in our case).
 
 ### ...
-The Neighbor ID field might be repeated several times (not completely sure).
+The `Neighbor ID` field might be repeated several times (not completely sure).
 
 
 ## Database Description Packet
@@ -178,11 +177,11 @@ Size: `32 bits`\
 Used to sequence the collection of Database Description packets.
 Initial value should be unique, then increments until complete.
 
-### LSA
+### LSAs
 Contains the <a href="LSA-Headers">LSA Headers</a> describing the database, so without sub-LSA headers.
 
 ### ...
-The LSA field might be repeated several times.
+The `LSAs` field might be repeated several times.
 
 
 ## Link State Request Packet
@@ -215,6 +214,7 @@ The <a href="#router-id">Router ID</a> of the originating router.
 ### ...
 This entire header might be repeated several times.
 
+
 ## Link State Update Packet
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.5">OSPF-5340 appendix A.3.5</a>\
 <a href="#Type">Type</a> = `4`
@@ -237,7 +237,7 @@ The number of LSAs included in the update.
 All LSAs. See <a href="LSA-Headers">LSA Headers</a> for more info.
 
 ### ...
-The LSAs field might be repeated several times.
+The `LSAs` field might be repeated several times.
 
 
 ## Link State Acknowledgement Packet
@@ -254,3 +254,6 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.3.6">OSPF-5340 app
 ```
 ### LSAs
 See <a href="LSA-Headers">LSA Headers</a> for more info.
+
+### ...
+The `LSAs` field might be repeated several times.
