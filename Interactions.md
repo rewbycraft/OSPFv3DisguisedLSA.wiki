@@ -3,6 +3,7 @@
 
 
 ## Establish connection
+Describes how a new router `A` establishes a new connection in the network. This process is repeated for <b>every</b> new established link.
 - The new router `A` floods a <a href="OSPF-Headers#hello-packet">Hello Packet</a>.
 - Directly connected routers flood a <a href="OSPF-Headers#hello-packet">Hello Packet</a> with the <a href="OSPF-Headers#neighbor-id">Active Neighbor</a> field set to the <a href="OSPF-Headers#router-id">Router ID</a> of `A`.
 - For every of these <a href="OSPF-Headers#hello-packet">Hello Packets</a> received by `A` from a directly connected router (defined in config), update the database (see <a href="#update-database">Update Database</a>)
@@ -43,4 +44,4 @@ Notes:
 Describes link states updates after initialization.
 - Router `A` sends a <a href="OSPF-Headers#link-state-update-packet">LS Update Packet</a> to all known neighbors.
 - All other routers acknowledge and propagate the packet as described in <a href="LSA-Protocols#check-acknowledgement">LSA Protocols - Check Acknowledgement</a>.
-Special case (fight back mechanism): see <a href="LSA-Protocols#receiving-self-originated-lsas">LSA Protocol - Receiving Self Originated LSAs</a>
+Special case (fight back mechanism): see <a href="LSA-Protocols#receiving-self-originated-lsas">LSA Protocol - Receiving Self Originated LSAs</a>.
