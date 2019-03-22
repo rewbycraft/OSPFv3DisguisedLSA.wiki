@@ -1,5 +1,3 @@
-# Testing Environment
-
 The scripts in scripts/ can create a testing environment mimicing an OSPFv3 network.
 The dependencies are bash, iproute2 and bird2.
 
