@@ -6,15 +6,16 @@ The checksum is calculated by adding the following values in mod 2<sup>16</sup> 
 - The full <a href="OSPF-Headers">OSPF Header</a>, including the entire contents.
 Note: the checksum field of the <a href="OSPF-Header#general-ospf-header">OSPF Header</a> is set to `0` before the computation.
 
-### Algorithm
+### Creation algorithm
 ```
 uint16_t calcChecksum(vector<uint8_t> data) {
+    
     int hash0 = 0;
     int hash1 = 0;
     // Add all data
     for (int i = 0; i < data.size(); i+=2) {
         hash0 += data[i];
-        hash1 += data[i + 1]
+        hash1 += data[i + 1];
     }
     // Fix carries
     for (int i = 0; i < sizeof(int) / sizeof(uint8_t); i++) {
@@ -23,6 +24,13 @@ uint16_t calcChecksum(vector<uint8_t> data) {
         hash1 = (hash1 & 0xFF) + h0c;
     }
     return 0xFFF - ((hash0 << 8) | hash1)
+}
+```
+
+### Checking algorithm
+```
+bool checkChecksum(vector<uint8_t> data) {
+    return calcChecksum(data) == 0;
 }
 ```
 
