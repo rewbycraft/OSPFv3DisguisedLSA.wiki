@@ -5,7 +5,7 @@ The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%
 
 ### Creation Algorithm
 ```
-uint16_t_t compute_checksum(uint8_t msg[], int length)
+uint16_t compute_checksum(uint8_t msg[], int length)
 {
     msg.checksum = 0;
     int n = position of the first octet of the checksum parameter.
