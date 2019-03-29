@@ -6,7 +6,7 @@ The checksum is calculated by adding the following values in mod 2<sup>16</sup> 
 - The full <a href="OSPF-Headers">OSPF Header</a>, including the entire contents.
 Note: the checksum field of the <a href="OSPF-Header#general-ospf-header">OSPF Header</a> is set to `0` before the computation.
 
-## IPV6 Pseudo Header
+### IPV6 Pseudo Header
 ```
  0                   1                   2                   3
  0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
