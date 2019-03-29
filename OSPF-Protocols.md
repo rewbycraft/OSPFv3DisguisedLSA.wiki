@@ -14,7 +14,7 @@ uint16_t calcChecksum(vector<uint8_t> data) {
     // Add all data
     for (int i = 0; i < data.size(); i+=2) {
         hash0 += data[i];
-        hash1 = data[i + 1]
+        hash1 += data[i + 1]
     }
     // Fix carries
     for (int i = 0; i < sizeof(int) / sizeof(uint8_t); i++) {
