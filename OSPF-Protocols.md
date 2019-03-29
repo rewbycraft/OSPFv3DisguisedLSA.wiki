@@ -22,6 +22,7 @@ uint16_t calcChecksum(vector<uint8_t> data) {
         hash0 = (hash0 & 0xFF) + (hash1 >> 8);
         hash1 = (hash1 & 0xFF) + h0c;
     }
+    return 0xFFF - ((hash0 << 8) | hash1)
 }
 ```
 
