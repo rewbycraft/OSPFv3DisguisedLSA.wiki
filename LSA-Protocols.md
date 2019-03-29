@@ -5,28 +5,28 @@ The checksum is calculated by a <a href="https://en.wikipedia.org/wiki/Fletcher%
 
 ### Creation Algorithm
 ```
-public uint16_t compute_checksum(uint8_t msg[], int length)
+uint16_t_t compute_checksum(uint8_t msg[], int length)
 {
     msg.checksum = 0;
     int n = position of the first octet of the checksum parameter.
-    uint8_t C1 = 0, C2 = 0;
-    for (int i = 0; i < length; i++) {
+    int C1 = 0, C2 = 0;
+    for (int i = 2; i < length; i++) {
         C0 = (C0 + msg[i]) mod 255;
         C1 = (C1 + C0) mod 255;
     }
-    uint8_t X = -C1 + (length - n  ) * C0
-    uint8_t Y =  C1 - (length - n+1) * C0
-    return (u_int16) (X << 8) | Y;
+    uint8_t X = (-C1 + (length - n  ) * C0) mod 255
+    uint8_t Y = ( C1 - (length - n+1) * C0) mod 255
+    return (u_int16_t) (X << 8) | Y;
 }
 ```
 
 ### Checking Algorithm
 ```
-public bool is_valid(uint8_t msg[], int length)
+bool is_valid(uint8_t msg[], int length)
 {
     int n = position of the first octet of the checksum parameter.
     uint8_t C1 = 0, C2 = 0;
-    for (int i = 0; i < length; i++) {
+    for (int i = 2; i < length; i++) {
         C0 = (C0 + msg[i]) mod 255;
         C1 = (C1 + C0) mod 255;
     }
