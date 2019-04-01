@@ -43,7 +43,7 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
 3. If <a href="LSA-Headers#ls-type">LS Type</a> = <a href="LSA-Headers#as-external-lsa-header">5</a>, and area is stub, then discard LSA.
 4. If <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge`, no instance in the link state database, and none of the router's neighbors are in states `Exchange` or `Loading`, then acknowledge and discard LSA.
 5. If no instance in the database or the received LSA is more recent, then:
-    1. There is an instance in the database and this instance was added/updated less than `MinLSArival` seconds ago, then discard LSA.
+    1. There is an instance in the database and this instance was added/updated less than `MinLSArrival` seconds ago, then discard LSA.
     2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
