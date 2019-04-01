@@ -1,4 +1,4 @@
-<font size="15"><strong>
+<font size="50"><strong>
     <a href="home">Home</a>
 </strong>
 <hr>
@@ -6,7 +6,7 @@
     Headers<br>
     <a href="IPv6-Headers">IPv6</a><br>
     <a href="OSPFv3-Headers">OSPFv3</a><br>
-    <a href="LSA-Headers">LSA</a>
+    <a href="LSA-Headers">LSA</a><br>
 </strong>
 <hr>
 <strong>
