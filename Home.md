@@ -6,8 +6,8 @@ These wiki pages describe the headers and protocols used in this project.
 - <a href="LSA-Headers">LSA Headers</a>
 
 ## Protocols
-- <a href="OSPF-Protocols">OSPFv3 Protocol</a>
-- <a href="LSA-Protocols">LSA Protocol</a>
+- <a href="OSPF-Protocol">OSPFv3 Protocol</a>
+- <a href="LSA-Protocol">LSA Protocol</a>
 - <a href="Interactions">Interactions</a>
 
 ## Tools
