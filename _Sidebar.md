@@ -1,8 +1,6 @@
 <strong>
     <a href="home">Home</a>
-</strong>
 <hr>
-<strong>
     Headers<br>
     <a href="IPv6-Headers">IPv6</a><br>
     <a href="OSPFv3-Headers">OSPFv3</a><br>
