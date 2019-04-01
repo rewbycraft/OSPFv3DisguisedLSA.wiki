@@ -1,6 +1,8 @@
-<strong>
+<font size="15"><strong>
     <a href="home">Home</a>
+</strong>
 <hr>
+<strong>
     Headers<br>
     <a href="IPv6-Headers">IPv6</a><br>
     <a href="OSPFv3-Headers">OSPFv3</a><br>
@@ -16,4 +18,4 @@
 <strong>
     Tools<br>
     <a href="Testing-Environment">Testing Environment</a><br>
-</strong>
+</strong></font>
