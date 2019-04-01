@@ -44,7 +44,7 @@ In our case, use `0` (backbone).
 ### Checksum
 Size: `16 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc2460#section-8.1">OSPF-2460 section 8.1</a>\
-Checksum field used for error checking. See <a href="OSPFv3-Protocols#checksum-calculation">OSPF Protocols - Checksum Calculation</a> for more info.
+Checksum field used for error checking. See <a href="OSPFv3-Protocol#checksum-calculation">OSPF Protocols - Checksum Calculation</a> for more info.
 
 ### Instance ID
 Size: `8 bits`\
