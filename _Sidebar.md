@@ -4,7 +4,7 @@
 <hr>
 <strong>
     Headers<br>
-    <a href="IPv6-Headers">IPv6</a><br>
+    <a href="IPv6-Header">IPv6</a><br>
     <a href="OSPFv3-Headers">OSPFv3</a><br>
     <a href="LSA-Headers">LSA</a><br>
 </strong>
