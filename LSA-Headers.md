@@ -67,11 +67,11 @@ The <a href="OSPFv3-Headers#router-id">Router ID</a> of the originating router.
 ### LS Sequence Number
 Size: `32 bits`\
 The sequence number of the LSA. By default, this value is incremented after every `Link State Update` message being sent.\
-See <a href="LSA-Protocols#ls-sequence-number">LSA Protocol - LS Sequence Number</a> for more info.
+See <a href="LSA-Protocol#ls-sequence-number">LSA Protocol - LS Sequence Number</a> for more info.
 
 ### LS Checksum
 Size: `16 bits`\
-See <a href="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
+See <a href="LSA-Protocol#checksum-calculation">Checksum Calculation</a> for more info.\
 Note that this checksum is different compared to the checksum usesed in the <a href="OSPFv3-Headers#general-ospf-header">General OSPF Header</a>.
 
 ### Length
