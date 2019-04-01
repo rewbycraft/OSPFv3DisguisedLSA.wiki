@@ -47,14 +47,14 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
     2. Otherwise, flood LSA.
     3. Remove current database copy from all neighbors Link state retransmission lists.
     4. Install new LSA in the link state database. Might schedule routing update.
-    5. Acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
+    5. Acknowledge LSA by sending <a href="OSPFv3-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
     6. If LSA was originated by the receiving router, then activate fight back if needed.
 6. Else, if there is an instance of the LSA on the neighbor's link state request list, then send an error message back and stop processing all waiting packets.
 7. Else, if the received LSA is the same instance as in the database (see <a href="#lsa-priority-and-equality">LSA Priority and Equality</a> section below), then:
     1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
-    2. Acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
+    2. Acknowledge LSA by sending <a href="OSPFv3-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
 8. Else, (database instance is more recent) if the database instance has <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.
-9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArrival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
+9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArrival` seconds, send the database instance back in a <a href="OSPFv3-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
 
 
 ## LS Sequence Number
@@ -104,21 +104,21 @@ If the LSAs are different, (according to the rules above), then the routing tabl
       <br>but not flooded back to
       <br>the receiving interface</td>
     <td>Send delayed ack if received from
-      <br><a href="OSPF-Headers#designated-router-id">Designated Router</a>
+      <br><a href="OSPFv3-Headers#designated-router-id">Designated Router</a>
       <br>Otherwise do nothing.</td>
-    <td>Send delayed <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send delayed <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
   <tr>
     <td>LSA is a duplicate and was
       <br>treated as an implied ack</td>
-    <td>Send delayed <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send delayed <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
     <td>No ack sent</td>
   </tr>
   <tr>
     <td>LSA is a duplicate and was
       <br>not treaded as implied ack</td>
-    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
-    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
   <tr>
     <td>LSAs <a href="LSA-Headers#ls-age">LS age</a> is equal to `MaxAge`,
@@ -126,8 +126,8 @@ If the LSAs are different, (according to the rules above), then the routing tabl
       <br>the LSA in the database, and none
       <br>of the router's neighbors are in
       <br> thestates `Exchange` or `Loading`</td>
-    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
-    <td>Send direct <a href="OSPF-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
+    <td>Send direct <a href="OSPFv3-Headers#link-state-acknowledgement-packet">ack</a></td>
   </tr>
 </table>
 
