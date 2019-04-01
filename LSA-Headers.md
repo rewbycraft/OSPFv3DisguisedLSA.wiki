@@ -58,11 +58,11 @@ Indicates function performed by LSA. Uses the following structure:
 
 ### Link State ID
 Size: `32 bits`\
-The ID of the link. Similar to <a href="OSPF-Headers#router-id">Router ID</a>.
+The ID of the link. Similar to <a href="v3Headers#router-id">Router ID</a>.
 
 ### Advertising router
 Size: `32 bits`\
-The <a href="OSPF-Headers#router-id">Router ID</a> of the originating router.
+The <a href="OSPFv3-Headers#router-id">Router ID</a> of the originating router.
 
 ### LS Sequence Number
 Size: `32 bits`\
@@ -72,7 +72,7 @@ See <a href="LSA-Protocols#ls-sequence-number">LSA Protocol - LS Sequence Number
 ### LS Checksum
 Size: `16 bits`\
 See <a href="LSA-Protocols#checksum-calculation">Checksum Calculation</a> for more info.\
-Note that this checksum is different compared to the checksum usesed in the <a href="OSPF-Headers#general-ospf-header">General OSPF Header</a>.
+Note that this checksum is different compared to the checksum usesed in the <a href="OSPFv3-Headers#general-ospf-header">General OSPF Header</a>.
 
 ### Length
 Size: `16 bits`\
@@ -171,7 +171,7 @@ Size: `8 bits`
 ### Options
 Size: `24 bits`\
 Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.2">OSFP-5340 appendix A.2</a>\
-See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
+See <a href="OSPFv3-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Type
 Size: `8 bits`
@@ -189,15 +189,15 @@ Cost of using this router interface for outbound traffic.
 
 ### Interface ID
 Size: `32 bits`\
-See <a href="OSPF-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
+See <a href="OSPFv3-Headers#interface-id">OSPF Headers - Interface ID</a> for more info.
 
 ### Neighbor Interface ID
 Size: `32 bits`\
-The <a href="OSPF-Headers#interface-id">Interface ID</a> of the neighbor which is connected to the link described by the LSA.
+The <a href="OSPFv3-Headers#interface-id">Interface ID</a> of the neighbor which is connected to the link described by the LSA.
 
 ### Neighbor Router ID
 Size: `32 bits`\
-The <a href="OSPF-Headers#router-id">Router ID</a> of the neighbor which is connected to the link described by the LSA.
+The <a href="OSPFv3-Headers#router-id">Router ID</a> of the neighbor which is connected to the link described by the LSA.
 
 ### ...
 The fields `Type` through `Neighbor Router ID` might be repeated multiple times.
@@ -218,11 +218,11 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.4">OSFP-5340 app
 ```
 ### Options
 Size: `24 bits`\
-See <a href="OSPF-Headers#options">OSPF Headers - Options</a> for more info.
+See <a href="OSPFv3-Headers#options">OSPF Headers - Options</a> for more info.
 
 ### Attached Router
 Size: `32 bits`\
-The <a href="OSPF-Headers#router-id">router ID</a> of each of the routers attached to the link.
+The <a href="OSPFv3-Headers#router-id">router ID</a> of each of the routers attached to the link.
 
 ### ...
 The `Attached Router` field might be repeated several times (not completely sure).
@@ -270,7 +270,7 @@ These LSAs describe routes to AS boundary routers in other areas.
 ```
 ### Options
 Size: `24 bits`\
-See <a href="OSPF-Headers#Options">OSPF Headers - Options</a> for more info.
+See <a href="OSPFv3-Headers#Options">OSPF Headers - Options</a> for more info.
 
 ### Metric 
 Size: `24 bits`\
@@ -278,7 +278,7 @@ The cost of the route. Expressed in the same units as the interface costs in <a 
 
 ### Destination Router ID
 Size: `32 bits`\
-The <a href="OSPF-Headers#router-id">Router ID</a> of the target router of the link.
+The <a href="OSPFv3-Headers#router-id">Router ID</a> of the target router of the link.
 
 
 ## AS-External LSA Header
@@ -386,11 +386,11 @@ Link: <a href="https://tools.ietf.org/html/rfc5340#appendix-A.4.9">OSFP-5340 app
 ```
 ### Rtr Priority
 Size: `16 bits`\
-See <a href="OSPF-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
+See <a href="OSPFv3-Headers#rtr-priority">OSFP Headers - Rtr Priority</a> for more info.
 
 ### Options
 Size: `24 bits`\
-See <a href="OSPF-Headers#options">OSFP Headers - Options</a> for more info.
+See <a href="OSPFv3-Headers#options">OSFP Headers - Options</a> for more info.
 
 ### Link-local Interface Address
 Size: `128 bits`\
@@ -443,8 +443,8 @@ The number of `Prefix LSA` entries.
 Size: `16 + 32 + 32 bits`\
 Identify the <a href="#router-lsa-header">Router LSA</a> or <a href="#network-lsa-header">Network LSA</a> with which the the <a href="#prefix-lsa-header">Prefix LSA</a> should be associated.\
 If `Referenced LS Type` = `0x2002` (<a href="#network-lsa">Network LSA</a>):
-- `Reference Link State ID` = <a href="OSPF-Headers#interface-id">Interface ID</a> of the link's <a href="OSPF-Headers#designated-router-id">Designated Router</a>.
-- `Referenced Advertising Router` = <a href="OSPF-Headers#designated-router-id">Designated Router</a>'s <a href="OSPF-Headers#router-id">Router ID</a>.
+- `Reference Link State ID` = <a href="OSPFv3-Headers#interface-id">Interface ID</a> of the link's <a href="OSPFv3-Headers#designated-router-id">Designated Router</a>.
+- `Referenced Advertising Router` = <a href="OSPFv3-Headers#designated-router-id">Designated Router</a>'s <a href="OSPFv3-Headers#router-id">Router ID</a>.
 
 ### Prefix LSA
 Size: `32/64/96/128 bits`\
