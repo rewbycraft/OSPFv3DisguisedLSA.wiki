@@ -54,7 +54,7 @@ Here is described how the flowing of an LSA works. If an LSA is discarded, then 
     1. If an acknowledgment is expected from this source, treat it as an acknowledgment.
     2. Acknowledge LSA by sending <a href="OSPF-Headers#link-state-acknowledgement-packet">Link State Acknowledge</a> back <a href="#check-acknowledgement">if needed</a>.
 8. Else, (database instance is more recent) if the database instance has <a href="LSA-Headers#ls-age">LS Age</a> = `MaxAge` (sequence number is wrapping), then discard LSA without acknowledging it.
-9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
+9. Else, if the database instance has not yet been sent in a Link State Update within the last `MinLSArrival` seconds, send the database instance back in a <a href="OSPF-Headers#link-state-update-packet">Link State Update</a> directly to the sending neighbor. 
 
 
 ## LS Sequence Number
